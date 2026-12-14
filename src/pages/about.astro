@@ -11,7 +11,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -25,17 +25,22 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     </div>
   </nav>
 
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
   <!-- HERO -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
     <div class="rise" style="animation-delay: 0.1s;">
       <div class="label mb-14 md:mb-20">§ 01 — About</div>
     </div>
 
-    <h1 class="display text-[16vw] md:text-[11vw] rise" style="animation-delay: 0.3s;">Built in Calgary.</h1>
-    <h1 class="display text-[16vw] md:text-[11vw] rise mt-2 md:mt-3" style="animation-delay: 0.5s;">Shaped by the work<span class="dot-accent">.</span></h1>
+    <h1 class="display text-[16vw] md:text-[11vw]">
+      <span class="block rise" style="animation-delay: 0.3s;">Built in Calgary.</span>
+      <span class="block rise mt-2 md:mt-3" style="animation-delay: 0.5s;">Shaped by the work<span class="dot-accent">.</span></span>
+    </h1>
 
     <p class="mt-8 md:mt-10 max-w-xl text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-      Studio Park grew from a simple need: agencies needed a team they could count on when their campaigns came west. Today, we're building on that foundation to help brands create experiences from the first conversation to the final guest.
+      Studio Park started with a simple problem: agencies kept sending campaigns west and needed someone out here who'd actually pick up the phone. We did. These days we help brands build experiences from the first conversation to the last guest out the door.
     </p>
 
     <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
@@ -58,10 +63,10 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         A team built on delivery.
       </h2>
       <p class="text-[15px] leading-relaxed mb-5 fade-in-up" style="color: var(--cream-dim);">
-        That experience shaped how we work. Understand the brief. Bring the right people together. Pay attention to the details. Take responsibility for delivery.
+        That experience shaped how we work. Understand the brief. Bring the right people. Sweat the details. Own the result. Not complicated, just rarer than it should be.
       </p>
       <p class="text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-        Today, we're a team of producers, field leads and content creators based in Calgary, working across Western Canada to bring brand experiences to life.
+        Today we're a team of producers, field leads and content creators based in Calgary, working across Western Canada and well beyond it. Yes, some of us own cowboy boots. No, they're not mandatory.
       </p>
     </div>
   </section>
@@ -77,30 +82,30 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     <div class="client-marquee overflow-hidden">
       <div class="flex marquee-track marquee-track--slow whitespace-nowrap">
         <div class="flex items-center gap-x-16 md:gap-x-28 pr-16 md:pr-28 shrink-0">
-          <img src="/clients/mosaic.png" alt="Mosaic" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 0ms;" />
-          <img src="/clients/platform-calgary.png" alt="Platform Calgary" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 50ms;" />
-          <img src="/clients/creative-destruction-labs.png" alt="Creative Destruction Labs" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 100ms;" />
-          <img src="/clients/banded-peak-brewing.png" alt="Banded Peak Brewing" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 150ms;" />
-          <img src="/clients/calgary-winter-club.png" alt="Calgary Winter Club" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 200ms;" />
-          <img src="/clients/abf.png" alt="Alberta Beer Festivals" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 250ms;" />
-          <img src="/clients/ecd.png" alt="ECD" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 300ms;" />
-          <img src="/clients/bearhill.png" alt="Bear Hill Brewing" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 350ms;" />
-          <img src="/clients/midnight-circus.png" alt="Midnight Circus" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 400ms;" />
-          <img src="/clients/armstrong.png" alt="Armstrong" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 450ms;" />
-          <img src="/clients/sdi-mktg.png" alt="SDI Marketing" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 500ms;" />
+          <img src="/clients/mosaic.png" alt="Mosaic" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 0ms;" loading="lazy" decoding="async" />
+          <img src="/clients/platform-calgary.png" alt="Platform Calgary" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 50ms;" loading="lazy" decoding="async" />
+          <img src="/clients/creative-destruction-labs.png" alt="Creative Destruction Labs" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 100ms;" loading="lazy" decoding="async" />
+          <img src="/clients/banded-peak-brewing.png" alt="Banded Peak Brewing" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 150ms;" loading="lazy" decoding="async" />
+          <img src="/clients/calgary-winter-club.png" alt="Calgary Winter Club" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 200ms;" loading="lazy" decoding="async" />
+          <img src="/clients/abf.png" alt="Alberta Beer Festivals" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 250ms;" loading="lazy" decoding="async" />
+          <img src="/clients/ecd.png" alt="ECD" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 300ms;" loading="lazy" decoding="async" />
+          <img src="/clients/bearhill.png" alt="Bear Hill Brewing" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 350ms;" loading="lazy" decoding="async" />
+          <img src="/clients/midnight-circus.png" alt="Midnight Circus" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 400ms;" loading="lazy" decoding="async" />
+          <img src="/clients/armstrong.png" alt="Armstrong" class="h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 450ms;" loading="lazy" decoding="async" />
+          <img src="/clients/sdi-mktg.png" alt="SDI Marketing" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0 fade-in-up" style="transition-delay: 500ms;" loading="lazy" decoding="async" />
         </div>
         <div class="flex items-center gap-x-16 md:gap-x-28 pr-16 md:pr-28 shrink-0" aria-hidden="true">
-          <img src="/clients/mosaic.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/platform-calgary.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/creative-destruction-labs.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/banded-peak-brewing.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/calgary-winter-club.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/abf.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/ecd.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/bearhill.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/midnight-circus.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/armstrong.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" />
-          <img src="/clients/sdi-mktg.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" />
+          <img src="/clients/mosaic.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/platform-calgary.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/creative-destruction-labs.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/banded-peak-brewing.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/calgary-winter-club.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/abf.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/ecd.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/bearhill.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/midnight-circus.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/armstrong.png" alt="" class="h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
+          <img src="/clients/sdi-mktg.png" alt="" class="invert-cream h-24 md:h-24 w-auto object-contain shrink-0" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -112,7 +117,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>

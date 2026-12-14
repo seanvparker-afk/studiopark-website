@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: Rose Disco
 client: National Beverage Brand
 locations:
@@ -13,18 +15,18 @@ brief: Sunshine, sequins, and sound — set against a backdrop of curated cockta
 caseNumber: "004"
 order: 4
 thumbShape: wide
-heroImage: https://static.wixstatic.com/media/506540_abd92d22b9de46cb803d212bf86ae6d6f000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-15.webp
 heroAlt: Rose Disco — Vancouver daytime takeover
 videoId: "1186594935"
-thumbImage: https://static.wixstatic.com/media/81231b_8b9a5941ab88495cbb3fc1dea318ee1d~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-10.webp
 gallery:
-  - src: https://static.wixstatic.com/media/81231b_8b9a5941ab88495cbb3fc1dea318ee1d~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-10.webp
     alt: Rose Disco dance floor
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_cbd849dd9f83413ca948657fa9bb5727~mv2.jpg/v1/fit/w_1200,h_1600,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-13.webp
     alt: Rose Disco — golden hour portrait
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_22416be823ed4acb81d921a3c43eab27~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-21.webp
     alt: Rose Disco — activation moment
     aspect: 16/11
 ---

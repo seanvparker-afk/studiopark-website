@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: Alberta Beer Festivals
 client: Alberta Beer Festivals & Partner Brands
 locations:
@@ -15,18 +17,18 @@ brief: Three unique events that celebrate craft culture, community, and connecti
 caseNumber: "002"
 order: 2
 thumbShape: tall
-heroImage: https://static.wixstatic.com/media/506540_7cc8ab1c8a0a40e1850dbd63520a2382f000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-01.webp
 heroAlt: Alberta Beer Festivals — festival floor
 videoId: "1186594809"
-thumbImage: https://static.wixstatic.com/media/81231b_81e64f0f1fd34fe6ae5d1c1a38ff4fa6~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-02.webp
 gallery:
-  - src: https://static.wixstatic.com/media/506540_7371bcb93ad741a8969bf9893f3c42ec~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-03.webp
     alt: YYC Beerfest — brewery hall
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_81e64f0f1fd34fe6ae5d1c1a38ff4fa6~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-02.webp
     alt: Pour moment at Alberta Beer Festivals
     aspect: 4/5
-  - src: https://static.wixstatic.com/media/81231b_f3998642f61d4624af4dbe8b03aaccf6~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-04.webp
     alt: ABF crowd moment
     aspect: 16/11
 stats:

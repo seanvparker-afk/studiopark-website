@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: The Cup
 client: Canadian Lifestyle Brand
 locations:
@@ -13,18 +15,18 @@ brief: High fashion, high stakes, and high-energy vibes collide at the historic 
 caseNumber: "006"
 order: 6
 thumbShape: wide
-heroImage: https://static.wixstatic.com/media/506540_12be06b1c16f4a24a09a54620515b0b3f000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-18.webp
 heroAlt: The Cup — trackside activation
 videoId: "1186594991"
-thumbImage: https://static.wixstatic.com/media/81231b_f938854487ab41fba46ca7431ee726e2~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-14.webp
 gallery:
-  - src: https://static.wixstatic.com/media/81231b_f938854487ab41fba46ca7431ee726e2~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-14.webp
     alt: The Cup — trackside crowd
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/506540_b5c5319c9fd64b41834bb3e0bf95c217~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-12.webp
     alt: The Cup — fashion in the infield
     aspect: 4/5
-  - src: https://static.wixstatic.com/media/81231b_13f91c9e89e042b9ab0cd7f42708df83~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-24.webp
     alt: The Cup — brand activation
     aspect: 16/11
 ---

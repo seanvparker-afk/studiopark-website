@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: Harvest House
 client: Global Beverage Brand
 locations:
@@ -13,18 +15,18 @@ brief: Bavarian tradition meets modern brand experience — and we're proud to h
 caseNumber: "003"
 order: 3
 thumbShape: tall
-heroImage: https://static.wixstatic.com/media/506540_761ec290c2f34e189ed00fddbfa1a8cdf000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-17.webp
 heroAlt: Harvest House — festival hall, Vancouver
 videoId: "1186594899"
-thumbImage: https://static.wixstatic.com/media/81231b_881d6ead66844407be897c40020f253a~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-09.webp
 gallery:
-  - src: https://static.wixstatic.com/media/81231b_881d6ead66844407be897c40020f253a~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-09.webp
     alt: Costumed host at Harvest House
     aspect: 4/5
-  - src: https://static.wixstatic.com/media/81231b_ab37785949504e34b81cf83b0fb68f31~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-19.webp
     alt: Harvest House — crowd moment
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_cf099f8cda0445f98ab2d2149cc6321a~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-20.webp
     alt: Brand touchpoint — Harvest House
     aspect: 16/11
 ---

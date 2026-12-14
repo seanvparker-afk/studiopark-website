@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 import { getCollection } from 'astro:content';
 
-// §05 "Selected Work" — six real case studies in a curated editorial order.
+// §05 "Selected Work" — featured case studies in a curated editorial order.
 // Title / image / year come from each case's frontmatter; only the span + aspect
 // rhythm is authored here (portrait items stay aspect-[4/5] on mobile, landscape
 // items go wide from md: up).
@@ -11,25 +11,22 @@ const caseData = Object.fromEntries(
   (await getCollection('work')).map((e) => [e.id, e.data])
 );
 const featuredWork = [
-  { slug: 'calgary-stampede', span: 'md:col-span-7', aspect: 'aspect-[4/5] md:aspect-[16/11]' },
-  { slug: 'rose-disco',       span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto' },
-  { slug: 'abf',              span: 'md:col-span-4', aspect: 'aspect-[4/5]' },
-  { slug: 'harvest-house',    span: 'md:col-span-4', aspect: 'aspect-[4/5]' },
-  { slug: 'scream',           span: 'md:col-span-4', aspect: 'aspect-[4/5]' },
-  { slug: 'the-cup',          span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto' },
+  { slug: 'festival-circuit',  span: 'md:col-span-7', aspect: 'aspect-[4/5] md:aspect-[16/11]' },
+  { slug: 'kuma',              span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto' },
+  { slug: 'makers-of-pursuit', span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto' },
 ].map((f) => ({ ...f, data: caseData[f.slug] }));
 ---
 
 <BaseLayout
   title="Studio Park — Experiential Agency in Calgary"
-  description="Studio Park is a Calgary-based experiential agency. We bring ideas, production, people and content together for brand experiences across Western Canada."
+  description="Studio Park is a full-service agency based in Calgary: experiential marketing, commercial content production and high-end event content capture across Western Canada."
 >
 
   <!-- ===================== NAV ===================== -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between"
        style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -43,49 +40,39 @@ const featuredWork = [
     </div>
   </nav>
 
-  <!-- ===================== HERO ===================== -->
-  <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
-    <!-- Display headline -->
-    <div class="flex items-end justify-between gap-8 mt-14 md:mt-20">
-      <h1 class="display text-[13vw] md:text-[10vw] rise" style="animation-delay: 0.3s;">
-        Make your brand felt<span class="dot-accent">.</span>
-      </h1>
-      <p class="hidden md:block max-w-sm text-[26px] leading-relaxed pb-5 fade-in-up" style="color: var(--cream-dim);">
-        Studio Park is an experiential agency based in Calgary. We bring ideas, production, people and content together to create brand experiences worth being part of.
-      </p>
-    </div>
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
 
-    <!-- Mobile description -->
-    <p class="md:hidden mt-6 text-[18px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-      Studio Park is an experiential agency based in Calgary. We bring ideas, production, people and content together to create brand experiences worth being part of.
-    </p>
+  <!-- ===================== HERO — photo-led ===================== -->
+  <section class="relative overflow-hidden" style="min-height: 100vh; min-height: 100svh; display: flex;">
+    <img
+      style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: brightness(0.82);"
+      src="/work/kuma/kuma-hero.webp"
+      alt="KUMA '80s pool party campaign — commercial production by Studio Park"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <!-- Dark fade so the copy reads over the photo (phone, then desktop) -->
+    <div class="md:hidden" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,17,16,0.78) 0%, rgba(19,17,16,0.05) 26%, rgba(19,17,16,0.55) 46%, rgba(19,17,16,0.92) 74%, #131110 100%);"></div>
+    <div class="hidden md:block" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,17,16,0.75) 0%, rgba(19,17,16,0.04) 28%, rgba(19,17,16,0.22) 52%, rgba(19,17,16,0.88) 88%, #131110 100%), linear-gradient(270deg, rgba(19,17,16,0.5) 0%, rgba(19,17,16,0) 45%);"></div>
 
-    <!-- Divider -->
-    <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
-
-    <!-- Hero image row -->
-    <div class="grid grid-cols-12 gap-4 md:gap-5 mt-10 md:mt-12 rise" style="animation-delay: 1.1s;">
-      <div class="col-span-12 md:col-span-8 img-wrap aspect-[4/5] md:aspect-[16/9]">
-        <img
-          src="https://static.wixstatic.com/media/506540_f339de76671e4dd3b9183c26d007cc0d~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/506540_f339de76671e4dd3b9183c26d007cc0d~mv2.jpg"
-          alt="Studio Park activation — Calgary"
-        />
-      </div>
-      <div class="col-span-12 md:col-span-4 flex flex-col justify-between gap-4 md:gap-5">
-        <div class="img-wrap aspect-[4/5] flex-1 hidden md:block">
-          <img
-            src="https://static.wixstatic.com/media/506540_af9f6f7bfa9e49feaad0324b5643d6bf~mv2.jpg/v1/fit/w_800,h_1000,q_90,enc_avif,quality_auto/file.jpg"
-            alt="Event talent"
-          />
-        </div>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 nudge">
-            <div class="label">Scroll</div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A69E91" stroke-width="1.5">
-              <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
+    <div class="px-6 md:px-10 pb-10 md:pb-14" style="position: relative; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 10rem;">
+      <div class="label mb-4 rise" style="color: var(--cream); animation-delay: 0.2s;">Full-service experiential agency — Calgary, AB</div>
+      <div class="grid grid-cols-12 gap-6 items-end">
+        <h1 class="col-span-12 md:col-span-8 display text-[15vw] md:text-[9.6vw] rise" style="animation-delay: 0.3s; line-height: 0.9;">
+          Make your<br/>brand felt<span class="dot-accent">.</span>
+        </h1>
+        <div class="col-span-12 md:col-span-4">
+          <p class="display-md text-xl md:text-2xl rise" style="line-height: 1.2; animation-delay: 0.5s;">
+            Plot twist: not every experiential agency lives in Toronto<span class="dot-accent">.</span>
+          </p>
+          <p class="text-[15px] md:text-[16px] leading-relaxed mt-4 rise" style="color: var(--cream); animation-delay: 0.6s;">
+            Studio Park is a full-service agency out West. We build brand experiences, produce commercial content and capture live events across Canada and the U.S., all from Calgary. Same big-agency standards, and views of real mountains.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-7 rise" style="animation-delay: 0.7s;">
+            <a href="/work" class="btn display-md inline-flex items-center gap-3 px-7 py-3.5 text-base border" style="border-color: var(--cream); color: var(--cream);">See the work <span>→</span></a>
+            <a href="/contact" class="btn display-md inline-flex items-center gap-3 px-5 py-3.5 text-base" style="color: var(--cream);">Let's chat <span>→</span></a>
           </div>
-          <div class="mono text-xs" style="color: var(--cream-dim);">001 / 006</div>
         </div>
       </div>
     </div>
@@ -95,15 +82,31 @@ const featuredWork = [
   <section class="px-6 md:px-10 py-24 md:py-36">
     <div class="mb-14 md:mb-20">
       <div class="label mb-8 md:mb-12 fade-in-up">§ 02 — Capabilities</div>
-      <h2
-        class="display text-[clamp(36px,11vw,64px)] md:text-[clamp(80px,14vw,240px)] leading-[0.9] tracking-[-0.03em] fade-in-up"
-        style="color: var(--cream); font-weight: 800;"
-      >
-        The thinking. The people.<br/>The follow-through.
-      </h2>
-      <p class="mt-8 md:mt-10 text-[15px] leading-relaxed max-w-xl fade-in-up" style="color: var(--cream-dim);">
-        Bring us the challenge, the brief or the idea already taking shape. We'll bring together the team and the plan to move it forward.
-      </p>
+      <!-- Big statement, with the cheeky line tucked into the space beside the first two lines -->
+      <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">The thinking. The people. The follow-through.</h2>
+      <div aria-hidden="true" class="fade-in-up">
+        <div class="md:flex items-end justify-between" style="gap: 4%;">
+          <div class="display text-[clamp(30px,9vw,64px)] md:text-[clamp(64px,9vw,230px)] leading-[0.9] tracking-[-0.03em]" style="color: var(--cream); font-weight: 800;">
+            The thinking.<br/>The people.
+          </div>
+          <div class="hidden md:block" style="flex: 0 0 27%; padding-bottom: 1.4vw;">
+            <div class="label mb-3" style="color: var(--accent-text);">Translation</div>
+            <p class="text-[19px] leading-relaxed" style="color: var(--cream);">
+              Bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We'll bring the brains, the crew and the stubborn streak that gets it over the line.
+            </p>
+          </div>
+        </div>
+        <div class="display text-[clamp(30px,9vw,64px)] md:text-[clamp(64px,9vw,230px)] leading-[0.9] tracking-[-0.03em]" style="color: var(--cream); font-weight: 800;">
+          <span style="white-space: nowrap;">The follow-through.</span>
+        </div>
+      </div>
+      <!-- Phone: same line, under the statement -->
+      <div class="md:hidden mt-8 fade-in-up">
+        <div class="label mb-3" style="color: var(--accent-text);">Translation</div>
+        <p class="text-[17px] leading-relaxed" style="color: var(--cream);">
+          Bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We'll bring the brains, the crew and the stubborn streak that gets it over the line.
+        </p>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-5">
@@ -111,17 +114,20 @@ const featuredWork = [
       <article class="group fade-in-up fade-delay-1">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/81231b_f938854487ab41fba46ca7431ee726e2~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
-            alt="Consulting and logistics"
+            src="/work/home-card-production.webp"
+            alt="Production and delivery — planning at the desk, then running the activation on site"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
           <span class="idx text-4xl">01</span>
-          <span class="label">Navigate</span>
+          <span class="label">Build</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Production &amp; delivery</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we build it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          From venues and suppliers to schedules and on-site decisions, we coordinate the work that turns a plan into a live experience.
+          The part nobody posts about. Venues, permits, suppliers, schedules, trucks, install and teardown. We sweat the logistics so your activation shows up on the day, on time and in one piece.
         </p>
         <a href="/consulting" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           See the playbook <span>→</span>
@@ -131,17 +137,20 @@ const featuredWork = [
       <article class="group md:mt-16 fade-in-up fade-delay-2">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/506540_f6e16f054d944fc89c561bd789c3749c~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
-            alt="Content production"
+            src="/work/home-card-festival.webp"
+            alt="Content production — crew filming in a festival crowd"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
-          <span class="idx text-4xl" style="color: var(--magenta);">02</span>
+          <span class="idx text-4xl" style="color: var(--magenta-text);">02</span>
           <span class="label">Capture</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Content production</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we film it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Photography, film and social-ready edits that give the experience a life beyond the event.
+          Two kinds of shoot, one team. Polished commercial spots for campaigns and media buys, plus photo, film and social captured live at your event. Proof it happened, and that it looked this good.
         </p>
         <a href="/content" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           Explore content <span>→</span>
@@ -151,8 +160,10 @@ const featuredWork = [
       <article class="group md:mt-8 fade-in-up fade-delay-3">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/506540_8f409386c79241a09b85b753d035c24e~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
+            src="/work/events/event-26.webp"
             alt="Talent and staffing"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
@@ -160,8 +171,9 @@ const featuredWork = [
           <span class="label">Represent</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Brand Ambassadors &amp; Field Management</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we staff it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          The people your audience meets matter. We bring together ambassadors, event crews and on-site leads, prepared for the brand and the brief.
+          The faces, not the forklifts. Ambassadors, event crews and field managers who know your product, work the crowd and keep every shift running. Charming on purpose.
         </p>
         <a href="/staffing" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           Meet the roster <span>→</span>
@@ -172,7 +184,7 @@ const featuredWork = [
 
   <!-- ===================== AGENCY PARTNERS TEASER ===================== -->
   <section class="px-6 md:px-10 py-24 md:py-32 border-y" style="border-color: var(--line); background: var(--bg-lift);">
-    <div class="grid grid-cols-12 gap-10 md:gap-16 items-center">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-10 md:gap-16 items-center">
       <div class="col-span-12 md:col-span-6">
         <div class="label mb-4">§ 03 — Agency Partners</div>
         <h2 class="display-md text-3xl md:text-5xl mb-6 fade-in-up">
@@ -189,8 +201,10 @@ const featuredWork = [
       <div class="col-span-12 md:col-span-6">
         <div class="img-wrap aspect-[4/5]">
           <img
-            src="https://static.wixstatic.com/media/81231b_b60c285db05f4ee697d705a09849d015~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg"
+            src="/work/events/event-07.webp"
             alt="Cowboys Music Festival crowd moment — Calgary Stampede"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <p class="mono text-xs mt-3" style="color: var(--cream-dim); letter-spacing: 0.08em;">
@@ -224,7 +238,7 @@ const featuredWork = [
   <section class="px-6 md:px-10 py-24 md:py-36 overflow-hidden">
     <div class="label mb-8 md:mb-12 fade-in-up">§ 04 — The Work</div>
     <h2
-      class="display uppercase text-[clamp(36px,11vw,64px)] md:text-[clamp(80px,14vw,240px)] leading-[0.9] tracking-[-0.03em] fade-in-up"
+      class="display uppercase text-[clamp(30px,9vw,64px)] md:text-[clamp(80px,14vw,240px)] leading-[0.9] tracking-[-0.03em] fade-in-up"
       style="color: var(--cream-dim); font-weight: 800;"
     >
       Experiences that<br/>make brands felt.
@@ -269,19 +283,19 @@ const featuredWork = [
       <div>
         <div class="label mb-4">§ 05 — Selected Work</div>
         <h2 class="display-md text-4xl md:text-6xl fade-in-up">
-          Recent activations.
+          Recent work.
         </h2>
       </div>
     </div>
 
-    <!-- Editorial rhythm: 7/5 · 4/4/4 · 5/7 auto-flows from the 12-col spans. -->
+    <!-- Editorial rhythm: 7/5 · 5/7 auto-flows from the 12-col spans. -->
     <div class="grid grid-cols-12 gap-4 md:gap-5">
       {featuredWork.map((f, i) => (
         <a
           href={`/work/${f.slug}`}
           class={`work-card group col-span-12 ${f.span} img-wrap ${f.aspect} block relative fade-in-up fade-delay-${(i % 6) + 1}`}
         >
-          <img src={f.data.thumbImage ?? f.data.heroImage} alt={f.data.heroAlt} />
+          <img src={f.data.thumbImage ?? f.data.heroImage} alt={f.data.heroAlt} style={`object-position: ${f.data.thumbPosition};`} loading="lazy" decoding="async" />
           <figcaption class="caption absolute bottom-0 left-0 right-0 p-5 md:p-6 flex items-end justify-between gap-4">
             <div class="display-md text-lg md:text-xl">
               {f.data.title} <span class="work-arrow" aria-hidden="true">→</span>
@@ -298,7 +312,7 @@ const featuredWork = [
         style="border-color: var(--line); background: var(--bg-lift); color: var(--cream);"
       >
         <div class="display-md text-sm md:text-base" style="color: var(--cream-dim);">
-          Selected activations. One western branch.
+          Commercial shoots and festival activations. One team out West.
         </div>
         <div class="display-md text-3xl md:text-5xl">
           View all work <span class="work-arrow" aria-hidden="true">→</span>
@@ -313,7 +327,7 @@ const featuredWork = [
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>

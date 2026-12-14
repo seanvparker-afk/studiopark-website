@@ -11,7 +11,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -25,6 +25,9 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     </div>
   </nav>
 
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
   <!-- HERO -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
     <div class="flex items-start justify-between mb-14 md:mb-20">
@@ -37,11 +40,13 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
       </div>
     </div>
 
-    <h1 class="display text-[16vw] md:text-[11.5vw] rise" style="animation-delay: 0.3s;">Your team</h1>
-    <h1 class="display text-[16vw] md:text-[11.5vw] rise mt-2 md:mt-3" style="animation-delay: 0.5s;">out West<span class="dot-accent">.</span></h1>
+    <h1 class="display text-[16vw] md:text-[11.5vw]">
+      <span class="block rise" style="animation-delay: 0.3s;">Your team</span>
+      <span class="block rise mt-2 md:mt-3" style="animation-delay: 0.5s;">out West<span class="dot-accent">.</span></span>
+    </h1>
 
     <p class="mt-8 md:mt-10 text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim); max-width: 700px;">
-      You know the brand. We know what it takes to deliver here. Studio Park grew through agency partnerships. We work alongside producers, account teams and creatives to bring campaigns into Western Canada — with local planning, people and production support shaped around your brief.
+      You know the brand. We know the West: the venues, the bylaws and the weather that changes its mind by lunch. Studio Park grew up on agency partnerships, working alongside producers, account teams and creatives to land campaigns in Western Canada. Think of us as your team out here, minus the flights.
     </p>
 
     <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
@@ -58,7 +63,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
           One team around the brief.
         </h2>
         <p class="text-[15px] leading-relaxed max-w-xl fade-in-up" style="color: var(--cream-dim);">
-          We scope the work, agree the points of contact, and keep the communication connected to the brief.
+          We scope the work, agree who talks to whom, and keep everything tied to the brief. No turf wars, no going rogue.
         </p>
       </div>
     </div>
@@ -68,28 +73,28 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <span class="idx text-5xl">01</span>
         <h3 class="display-md text-xl mt-4 mb-3">Local planning</h3>
         <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
-          Venues, permits, and practical input before the plan locks.
+          Venues, permits and a friendly reality check before the plan locks.
         </p>
       </div>
       <div class="fade-in-up fade-delay-2">
-        <span class="idx text-5xl" style="color: var(--magenta);">02</span>
+        <span class="idx text-5xl" style="color: var(--magenta-text);">02</span>
         <h3 class="display-md text-xl mt-4 mb-3">Production coordination</h3>
         <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
-          Suppliers, schedules, logistics, and on-site oversight.
+          Suppliers, schedules, logistics and on-site oversight. The unglamorous stuff, handled.
         </p>
       </div>
       <div class="fade-in-up fade-delay-3">
         <span class="idx text-5xl">03</span>
         <h3 class="display-md text-xl mt-4 mb-3">Field teams</h3>
         <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
-          Ambassadors, crews, and event captains — recruited, briefed, scheduled.
+          Ambassadors, crews and event captains. Recruited, briefed, scheduled and on time.
         </p>
       </div>
       <div class="fade-in-up fade-delay-4">
-        <span class="idx text-5xl" style="color: var(--magenta);">04</span>
+        <span class="idx text-5xl" style="color: var(--magenta-text);">04</span>
         <h3 class="display-md text-xl mt-4 mb-3">Content support</h3>
         <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
-          Photography, film, and edits for your campaign channels.
+          Photography, film and edits for your campaign channels, so the client can see it happened.
         </p>
       </div>
     </div>
@@ -97,21 +102,23 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
 
   <!-- WORKING TOGETHER -->
   <section class="px-6 md:px-10 py-24 md:py-36 border-t" style="border-color: var(--line); background: var(--bg-lift);">
-    <div class="grid grid-cols-12 gap-10 md:gap-16 items-center">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-10 md:gap-16 items-center">
       <div class="col-span-12 md:col-span-7">
         <div class="label mb-4">§ 03 — Working Together</div>
         <h2 class="display-md text-3xl md:text-5xl mb-6 fade-in-up">
           How we fit alongside your team.
         </h2>
         <p class="max-w-xl text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-          We scope the work to fit — a single service or several brought together. Roles, communication, and when Studio Park participates in client conversations are all agreed up front.
+          One service or the whole lot, scoped to fit. Roles, communication and whether we're in the client meeting or quietly behind the curtain are all agreed up front. Your client, your credit.
         </p>
       </div>
       <div class="col-span-12 md:col-span-5">
         <div class="img-wrap aspect-[4/5]">
           <img
-            src="/agency-partners-crew.jpeg"
+            src="/agency-partners-crew.webp"
             alt="Studio Park crew preparing a festival activation at golden hour."
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <p class="mono mt-3" style="font-size: 11px; text-transform: uppercase; color: var(--cream-dim); letter-spacing: 0.15em;">
@@ -127,7 +134,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>

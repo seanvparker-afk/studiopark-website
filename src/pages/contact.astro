@@ -42,6 +42,20 @@ const labelStreets = [...labelMap.entries()].map(([label, f]) => ({
   isStudio: label === '10 AVE SW',
 }));
 
+// Four frames from our shoots — the one photo collage on this page.
+const COLLAGE = [
+  { src: '/work/kuma/kuma-pool-07.webp', alt: 'Retro pool party talent mid-sip on a KUMA shoot', note: 'Hydrated' },
+  { src: '/work/kuma/kuma-pool-05.webp', alt: 'Poolside on the KUMA pool party shoot', note: 'Tough day at the office' },
+  { src: '/work/kuma/kuma-pool-09.webp', alt: 'Talent sharing a drink with a dog on set', note: 'Good boy' },
+  { src: '/work/kuma/kuma-badlands-05.webp', alt: 'Talent laughing in the back of a car in the badlands', note: 'That’s a wrap' },
+];
+
+const FAQS = [
+  { q: 'Do I need a finished brief?', a: 'Of course not', more: 'A napkin sketch, a half-idea or a hunch will do. We’ll help shape the rest.' },
+  { q: 'Can you help with a tight timeline?', a: 'Of course we can', more: 'Send the date and the deadlines. We’ll tell you straight what’s doable.' },
+  { q: 'What if the project is confidential?', a: 'We won’t tell a soul', more: 'Flag it up front and we’ll sort an NDA before you share a thing.' },
+];
+
 // Studio HQ: 1933 10 Ave SW, Calgary
 const STUDIO_LL: [number, number] = [-114.0820, 51.0447];
 const [studioX, studioY] = project(STUDIO_LL[0], STUDIO_LL[1]);
@@ -60,14 +74,14 @@ const NEIGHBORHOODS = [
 ---
 
 <BaseLayout
-  title="Start a Project | Studio Park"
-  description="Planning a brand experience, activation or campaign out West? Contact Studio Park to discuss production, staffing, content and the next step for your project."
+  title="Let's Chat | Studio Park"
+  description="Planning a brand experience, activation or campaign out West? Email hello@studiopark.ca or call the Studio Park team in Calgary."
 >
 
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -81,12 +95,15 @@ const NEIGHBORHOODS = [
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
-    <div class="flex items-start justify-between mb-14 md:mb-20">
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
+  <!-- HERO — email is the call to action -->
+  <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-14 md:pb-20 overflow-hidden">
+    <div class="flex items-start justify-between mb-12 md:mb-16">
       <div class="rise" style="animation-delay: 0.1s;">
-        <div class="label mb-2">(05) — Contact / Start a Project</div>
-        <div class="label" style="color: var(--cream);">Typical reply within one business day</div>
+        <div class="label mb-2">(05) — Let's Chat</div>
+        <div class="label" style="color: var(--cream);">Real humans reply within one business day</div>
       </div>
       <div class="text-right rise" style="animation-delay: 0.2s;">
         <div class="label mb-2">Calgary, AB</div>
@@ -94,205 +111,93 @@ const NEIGHBORHOODS = [
       </div>
     </div>
 
-    <h1 class="display text-[18vw] md:text-[13vw] rise" style="animation-delay: 0.3s;">What are you</h1>
-    <div class="flex items-end justify-between gap-8 mt-2 md:mt-3">
-      <h1 class="display text-[18vw] md:text-[13vw] rise" style="animation-delay: 0.5s;">planning<span class="dot-accent">?</span></h1>
-      <p class="hidden md:block max-w-sm text-[15px] leading-relaxed pb-5 fade-in-up" style="color: var(--cream-dim);">
-        A first idea, a developed brief or an activation that needs a team on the ground: we'd like to hear about it. Tell us what you want to achieve, where it needs to happen and the timing you're working toward. We'll help work through the next step.
+    <div class="hero-row">
+      <h1 class="sr-only">Let's Chat — contact Studio Park</h1>
+    <p class="display-md text-2xl md:text-4xl max-w-2xl rise" style="animation-delay: 0.3s; line-height: 1.15;">
+        Got a brief, an idea, or just a date circled on the calendar? Our inbox is open<span class="dot-accent">.</span>
       </p>
+
     </div>
 
-    <p class="md:hidden mt-6 text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-      A first idea, a developed brief or an activation that needs a team on the ground: we'd like to hear about it. Tell us what you want to achieve, where it needs to happen and the timing you're working toward. We'll help work through the next step.
-    </p>
+    <a href="mailto:hello@studiopark.ca" class="email-cta display rise js-email" style="animation-delay: 0.5s;" aria-label="Email hello@studiopark.ca">
+      <span class="email-cta-text">hello@studiopark.ca</span>
+    </a>
 
-    <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8 md:mt-10 fade-in-up">
+      <a href="mailto:hello@studiopark.ca" id="write-btn" class="btn display-md inline-flex items-center justify-center gap-3 px-8 py-4 text-lg border js-email" style="border-color: var(--cream); color: var(--cream);">
+        <span class="btn-label">Write to us</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <span class="label" id="write-hint" aria-live="polite">Opens your email &amp; copies our address</span>
+    </div>
   </section>
 
-  <!-- FORM + CONTACT INFO -->
+  <!-- BEFORE YOU ASK — right under the call to action -->
+  <section class="px-6 md:px-10 pb-20 md:pb-28">
+    <div class="h-px mb-10 md:mb-14" style="background: var(--line);"></div>
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-8 md:mb-12">
+      <div>
+        <div class="label mb-3">§ 01 — Before You Ask</div>
+        <h2 class="display-md text-3xl md:text-5xl fade-in-up">Frequently answered.</h2>
+      </div>
+      <div class="label">Short answers. We save the long ones for the call.</div>
+    </div>
+
+    <div class="yes-list">
+      {FAQS.map((f, i) => (
+        <div class="yes-row fade-in-up">
+          <div class="yes-q">
+            <span class="idx text-sm" style={i === 1 ? 'color: var(--magenta-text);' : undefined}>Q{i + 1}</span>
+            <h3 class="display-md text-lg md:text-xl mt-2">{f.q}</h3>
+          </div>
+          <div class="yes-a">
+            <p class="display yes-answer">{f.a}<span class="dot-accent">.</span></p>
+            <p class="text-[15px] mt-3 md:mt-4" style="color: var(--cream-dim);">{f.more}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PHOTO COLLAGE -->
+  <section class="px-6 md:px-10 pb-20 md:pb-28" aria-label="Frames from recent shoots">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-6 md:mb-8">
+      <div class="label">Exhibit A — We're fun to work with</div>
+      <a href="/work" class="label nav-link" style="color: var(--cream);">See the work →</a>
+    </div>
+    <div class="cg">
+      {COLLAGE.map((img, i) => (
+        <figure class={`cg-item cg-${i + 1} fade-in-up fade-delay-${(i % 3) + 1}`}>
+          <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+          <figcaption>{img.note}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- OTHER WAYS TO REACH US -->
   <section class="px-6 md:px-10 pb-24 md:pb-32">
-    <div class="grid grid-cols-12 gap-10 md:gap-16">
-
-      <!-- LEFT: Contact info -->
-      <div class="col-span-12 md:col-span-4">
-        <div class="label mb-6">§ 01 — Get in Touch</div>
-
-        <div class="contact-card">
-          <div class="label mb-2" style="color: var(--cream);">Email</div>
-          <a href="mailto:hello@studiopark.ca" class="display-md text-xl md:text-2xl hover:text-[var(--accent)] transition-colors">hello@studiopark.ca</a>
-        </div>
-
-        <div class="contact-card">
-          <div class="label mb-2" style="color: var(--cream);">Phone</div>
-          <a href="tel:+14039780942" class="display-md text-xl md:text-2xl hover:text-[var(--accent)] transition-colors">403.978.0942</a>
-          <p class="text-[13px] mt-2" style="color: var(--cream-dim);">Mon–Fri · 9am–6pm MT</p>
-        </div>
-
-        <div class="contact-card">
-          <div class="label mb-2" style="color: var(--cream);">Studio</div>
-          <p class="display-md text-xl md:text-2xl leading-tight">1933 10 Ave SW<br/>Suite #301<br/>Calgary, AB T3C 0K3</p>
-          <p class="text-[13px] mt-3" style="color: var(--cream-dim);">Visits by appointment. Parking on 10 Ave &amp; 19 St.</p>
-        </div>
-
-        <div class="contact-card">
-          <div class="label mb-3" style="color: var(--cream);">Response Time</div>
-          <div class="flex items-center gap-3 mb-2">
-            <span class="w-2 h-2 rounded-full blink" style="background: var(--accent);"></span>
-            <span class="display-md text-lg">Within one business day</span>
-          </div>
-          <p class="text-[13px]" style="color: var(--cream-dim);">Rush briefs considered case-by-case.</p>
-        </div>
+    <div class="label mb-8">§ 02 — Not an Email Person?</div>
+    <div class="reach-grid">
+      <div class="reach-cell fade-in-up fade-delay-1">
+        <div class="label mb-3" style="color: var(--cream);">Call</div>
+        <a href="tel:+14039780454" class="display-md text-2xl md:text-4xl hover:text-[var(--accent)] transition-colors">403.978.0454</a>
+        <p class="text-[13px] mt-3" style="color: var(--cream-dim);">Mon–Fri · 9am–6pm MT. A real person picks up.</p>
       </div>
-
-      <!-- RIGHT: Form -->
-      <div class="col-span-12 md:col-span-8">
-        <div class="label mb-6">§ 02 — Project Inquiry</div>
-
-        <div class="mb-10">
-          <h2 class="display-md text-2xl md:text-3xl mb-3 fade-in-up">Tell us a little about the project</h2>
-          <p class="text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-            Required: your name, company, email and what you are planning. Optional: location, timing, budget range and services you are considering.
-          </p>
-        </div>
-
-        <form
-          id="inquiry-form"
-          class="space-y-10"
-          action="https://formspree.io/f/xnjlrgpk"
-          method="POST"
-          novalidate
-        >
-
-          <!-- Honeypot (visually hidden — bots fill, humans don't) -->
-          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <input type="hidden" name="_subject" value="New inquiry from studiopark.ca" />
-          <input type="hidden" name="_replyto" value="" />
-
-          <!-- Error message (hidden by default) -->
-          <div id="form-error" hidden role="alert">
-            Your inquiry couldn't be sent. Please try again or email <a href="mailto:hello@studiopark.ca" class="nav-link" style="color: var(--cream);">hello@studiopark.ca</a>.
-          </div>
-
-          <!-- Row: Name + Company -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="field">
-              <label class="field-label" for="name">Your Name *</label>
-              <input class="input" type="text" id="name" name="name" required placeholder="First and last" />
-              <span class="field-error" data-error-for="name"></span>
-            </div>
-            <div class="field">
-              <label class="field-label" for="company">Agency / Company *</label>
-              <input class="input" type="text" id="company" name="company" required placeholder="Who you're working with" />
-              <span class="field-error" data-error-for="company"></span>
-            </div>
-          </div>
-
-          <!-- Row: Email + Role -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="field">
-              <label class="field-label" for="email">Email *</label>
-              <input class="input" type="email" id="email" name="email" required placeholder="you@agency.com" />
-              <span class="field-error" data-error-for="email"></span>
-            </div>
-            <div class="field">
-              <label class="field-label" for="role">Your Role</label>
-              <input class="input" type="text" id="role" name="role" placeholder="Producer, Strategist, AD..." />
-            </div>
-          </div>
-
-          <!-- Services interested in -->
-          <div class="field">
-            <label class="field-label">Services You're Exploring <span style="color: var(--muted);">(select all)</span></label>
-            <div class="flex flex-wrap gap-3 mt-2">
-              <label class="chk-pill"><input type="checkbox" name="services" value="content" /><span>Content Production</span></label>
-              <label class="chk-pill"><input type="checkbox" name="services" value="staffing" /><span>Talent &amp; Staffing</span></label>
-              <label class="chk-pill"><input type="checkbox" name="services" value="consulting" /><span>Consulting &amp; Logistics</span></label>
-              <label class="chk-pill"><input type="checkbox" name="services" value="all" /><span>Full Production</span></label>
-              <label class="chk-pill"><input type="checkbox" name="services" value="other" /><span>Something else</span></label>
-            </div>
-          </div>
-
-          <!-- Markets -->
-          <div class="field">
-            <label class="field-label">Markets <span style="color: var(--muted);">(select all)</span></label>
-            <div class="flex flex-wrap gap-3 mt-2">
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yyc" /><span>Calgary</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yeg" /><span>Edmonton</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yvr" /><span>Vancouver</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yyj" /><span>Victoria</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="ylw" /><span>Kelowna</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yxe" /><span>Saskatoon</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="yqr" /><span>Regina</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="ywg" /><span>Winnipeg</span></label>
-              <label class="chk-pill"><input type="checkbox" name="markets" value="tbd" /><span>Still scoping</span></label>
-            </div>
-          </div>
-
-          <!-- Timeline + Budget -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="field">
-              <label class="field-label" for="timeline">Timeline</label>
-              <select class="select" id="timeline" name="timeline">
-                <option value="">Select a window</option>
-                <option>ASAP — within 2 weeks</option>
-                <option>This quarter</option>
-                <option>Next quarter</option>
-                <option>6+ months out</option>
-                <option>Still scoping</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="budget">Budget Range</label>
-              <select class="select" id="budget" name="budget">
-                <option value="">Select a range</option>
-                <option>Under $10K</option>
-                <option>$10K – $25K</option>
-                <option>$25K – $75K</option>
-                <option>$75K – $200K</option>
-                <option>$200K+</option>
-                <option>Not scoped yet</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Message -->
-          <div class="field">
-            <label class="field-label" for="message">Tell us about the activation *</label>
-            <textarea class="textarea" id="message" name="message" required placeholder="The campaign, the client, the problem we're helping solve. Links to briefs or decks welcome."></textarea>
-            <p class="text-[13px] mt-2" style="color: var(--cream-dim);">What do you want people to experience, and what support would be useful?</p>
-            <span class="field-error" data-error-for="message"></span>
-          </div>
-
-          <!-- Submit -->
-          <div class="flex flex-col md:flex-row items-start md:items-center gap-6 pt-4">
-            <button type="submit" class="btn display-md inline-flex items-center justify-center gap-3 px-8 py-4 text-lg border" style="border-color: var(--cream); color: var(--cream);">
-              <span class="btn-label">Send inquiry</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-            <span class="label">We'll reply within one business day</span>
-          </div>
-        </form>
-
-        <!-- Success state (replaces form on successful submit) -->
-        <div id="form-thanks" hidden>
-          <h2 class="display-md text-3xl md:text-5xl mb-6">Thanks — your inquiry has been sent. We'll review the details and be in touch.</h2>
-          <p class="text-[15px] leading-relaxed mb-8" style="color: var(--cream-dim);">
-            Your inquiry is in. The Studio Park team will review every brief that comes through, and you'll get a real reply (not an autoresponder) within one business day. In the meantime, feel free to dig into recent work.
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <a href="/" class="btn display-md inline-flex items-center gap-2 px-6 py-3 text-sm border" style="border-color: var(--cream); color: var(--cream);">
-              ← Back to home
-            </a>
-            <a href="/work" class="btn display-md inline-flex items-center gap-2 px-6 py-3 text-sm border" style="border-color: var(--cream); color: var(--cream);">
-              See recent work →
-            </a>
-          </div>
-        </div>
-
-        <!-- Screen-reader status announcements -->
-        <div id="form-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      <div class="reach-cell fade-in-up fade-delay-2">
+        <div class="label mb-3" style="color: var(--cream);">Visit</div>
+        <p class="display-md text-xl md:text-2xl leading-tight">1933 10 Ave SW, #301<br/>Calgary, AB T3C 0K3</p>
+        <p class="text-[13px] mt-3" style="color: var(--cream-dim);">Give us a heads-up and we'll put the coffee on.</p>
       </div>
-
+      <div class="reach-cell fade-in-up fade-delay-3">
+        <div class="label mb-3" style="color: var(--cream);">Worth mentioning</div>
+        <ul class="space-y-2 text-[15px]" style="color: var(--cream-dim);">
+          <li class="flex gap-3"><span class="dot-accent">→</span> What you're planning</li>
+          <li class="flex gap-3"><span class="dot-accent">→</span> Where it needs to happen</li>
+          <li class="flex gap-3"><span class="dot-accent">→</span> When it needs to happen</li>
+          <li class="flex gap-3"><span class="dot-accent">→</span> The wild version of the idea</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -433,46 +338,11 @@ const NEIGHBORHOODS = [
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="px-6 md:px-10 py-24 md:py-32">
-    <div class="grid grid-cols-12 gap-6 mb-10 md:mb-14">
-      <div class="col-span-12 md:col-span-4">
-        <div class="label mb-4">§ 04 — Before You Ask</div>
-      </div>
-      <div class="col-span-12 md:col-span-8">
-        <h2 class="display-md text-3xl md:text-5xl fade-in-up">
-          Frequently answered.
-        </h2>
-      </div>
-    </div>
-
-    <div>
-      <div class="faq-item grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div class="md:col-span-4"><h4 class="display-md text-lg">Do I need a finished brief?</h4></div>
-        <div class="md:col-span-8 text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          No. Share what you know and the decisions you're still working through.
-        </div>
-      </div>
-      <div class="faq-item grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div class="md:col-span-4"><h4 class="display-md text-lg">Can you help with a tight timeline?</h4></div>
-        <div class="md:col-span-8 text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Include the event date and any immediate deadlines. We'll assess availability and what can realistically be delivered.
-        </div>
-      </div>
-      <div class="faq-item grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div class="md:col-span-4"><h4 class="display-md text-lg">What if the project is confidential?</h4></div>
-        <div class="md:col-span-8 text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Let us know before sharing sensitive information so we can discuss any NDA requirements.
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>
@@ -511,141 +381,130 @@ const NEIGHBORHOODS = [
   </footer>
 
   <style>
-    .honeypot {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    .field-error {
+    /* ---- Hero ---- */
+    .email-cta {
       display: block;
-      font-family: 'Geist Mono', ui-monospace, monospace;
-      font-size: 12px;
-      color: var(--cream-dim);
-      margin-top: 8px;
-      min-height: 1em;
-      letter-spacing: 0.02em;
-    }
-    .field-error[data-show="true"] {
-      color: var(--accent);
-    }
-    #form-error {
-      padding: 16px 20px;
-      border: 1px solid var(--accent);
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 2.25rem;
+      font-size: 8.4vw;
+      line-height: 1.05;
+      white-space: nowrap;
       color: var(--cream);
-      font-size: 14px;
-      border-radius: 4px;
-      background: rgba(213, 68, 32, 0.06);
+      transition: color 0.25s ease;
+    }
+    @media (min-width: 768px) {
+      .email-cta { font-size: 8.8vw; margin-top: 2.5rem; }
+    }
+    .email-cta-text {
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0% 0.06em;
+      transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      padding-bottom: 0.04em;
+    }
+    .email-cta:hover, .email-cta:focus-visible { color: var(--accent-text); }
+    .email-cta:hover .email-cta-text, .email-cta:focus-visible .email-cta-text { background-size: 100% 0.06em; }
+
+    #write-btn[data-copied="true"] { border-color: var(--accent) !important; color: var(--accent-text) !important; }
+    #write-hint[data-copied="true"] { color: var(--cream); }
+
+    /* ---- Frequently answered ---- */
+    .yes-list { border-top: 1px solid var(--line); }
+    .yes-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 28px 0 30px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 768px) {
+      .yes-row { grid-template-columns: 4fr 8fr; gap: 24px; padding: 40px 0 44px; align-items: start; }
+    }
+    .yes-answer {
+      font-size: 11.5vw;
+      line-height: 0.98;
+      transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.25s ease;
+      transform-origin: left center;
+    }
+    @media (min-width: 768px) {
+      .yes-answer { font-size: 6.6vw; }
+      .yes-row:hover .yes-answer { transform: translateX(14px) rotate(-1deg); }
+    }
+
+    /* ---- Photo collage ---- */
+    .cg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cg-item { position: relative; overflow: hidden; border-radius: 3px; margin: 0; }
+    .cg-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .cg-item:hover img { transform: scale(1.04); }
+    .cg-item figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #131110;
+      background: var(--cream);
+      transform: rotate(-2deg);
+    }
+    .cg-2 figcaption, .cg-4 figcaption { transform: rotate(2deg); background: var(--accent); color: var(--cream); }
+    .cg-item { aspect-ratio: 4 / 5; }
+    .cg-1 img { object-position: 22% center; }
+    .cg-3 img { object-position: 62% center; }
+    .cg-4 img { object-position: 40% center; }
+    @media (min-width: 768px) {
+      /* Four across */
+      .cg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      .cg-2, .cg-4 { margin-top: 36px; margin-bottom: -36px; }
+    }
+
+    /* ---- Reach us ---- */
+    .reach-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+    .reach-cell { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    @media (min-width: 768px) {
+      .reach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+      .reach-cell { padding: 36px 32px 40px 0; border-bottom: 0; }
+      .reach-cell + .reach-cell { padding-left: 32px; border-left: 1px solid var(--line); }
     }
   </style>
 
   <script is:inline>
-    // Checkbox pill active state — preserved from earlier
-    document.querySelectorAll('.chk-pill input').forEach((input) => {
-      input.addEventListener('change', (e) => {
-        e.target.closest('.chk-pill').classList.toggle('active', e.target.checked);
-      });
-    });
-
-    // Form submission — Formspree via fetch, no redirect
+    // Clicking the email or "Write to us" opens the visitor's mail app AND
+    // copies the address, so it still works for people without a mail app set up.
     (function () {
-      const form = document.getElementById('inquiry-form');
-      if (!form) return;
-
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const submitLabel = submitBtn.querySelector('.btn-label');
-      const errorBox = document.getElementById('form-error');
-      const thanks = document.getElementById('form-thanks');
-      const status = document.getElementById('form-status');
-
-      const requiredFields = [
-        { name: 'name', message: 'Please enter your name.' },
-        { name: 'company', message: 'Please enter your agency or company.' },
-        { name: 'email', message: 'Please enter your email.' },
-        { name: 'message', message: 'Please tell us about the activation.' },
-      ];
-
-      function clearErrors() {
-        errorBox.hidden = true;
-        form.querySelectorAll('.field-error').forEach((el) => {
-          el.textContent = '';
-          el.removeAttribute('data-show');
+      const EMAIL = 'hello@studiopark.ca';
+      const btn = document.getElementById('write-btn');
+      const label = btn && btn.querySelector('.btn-label');
+      const hint = document.getElementById('write-hint');
+      let timer;
+      document.querySelectorAll('.js-email').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(EMAIL).then(() => {
+            if (!btn) return;
+            label.textContent = 'Address copied';
+            hint.textContent = 'hello@studiopark.ca is on your clipboard';
+            btn.dataset.copied = hint.dataset.copied = 'true';
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              label.textContent = 'Write to us';
+              hint.textContent = 'Opens your email & copies our address';
+              btn.dataset.copied = hint.dataset.copied = 'false';
+            }, 2600);
+          }).catch(() => {});
         });
-      }
-
-      function showFieldError(fieldName, message) {
-        const slot = form.querySelector('[data-error-for="' + fieldName + '"]');
-        if (slot) {
-          slot.textContent = message;
-          slot.setAttribute('data-show', 'true');
-        }
-      }
-
-      function validate() {
-        let firstInvalid = null;
-        for (const { name, message } of requiredFields) {
-          const el = form.elements[name];
-          if (!el || !el.value.trim()) {
-            showFieldError(name, message);
-            if (!firstInvalid) firstInvalid = el;
-          }
-        }
-        const email = form.elements.email;
-        if (email && email.value.trim() && !email.checkValidity()) {
-          showFieldError('email', 'That email address doesn’t look right.');
-          if (!firstInvalid) firstInvalid = email;
-        }
-        if (firstInvalid) firstInvalid.focus();
-        return !firstInvalid;
-      }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        clearErrors();
-
-        if (!validate()) {
-          status.textContent = 'Please complete the highlighted fields.';
-          return;
-        }
-
-        // Sync _replyto from email so Sean can hit reply in his inbox
-        form.elements._replyto.value = form.elements.email.value.trim();
-
-        submitBtn.disabled = true;
-        submitLabel.textContent = 'Sending...';
-        status.textContent = 'Sending your inquiry.';
-
-        try {
-          const res = await fetch(form.action, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: new FormData(form),
-          });
-          if (!res.ok) throw new Error('submit-failed');
-          form.hidden = true;
-          thanks.hidden = false;
-          status.textContent = 'Inquiry sent. Thanks for reaching out.';
-          thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } catch (err) {
-          errorBox.hidden = false;
-          submitBtn.disabled = false;
-          submitLabel.textContent = 'Send inquiry';
-          status.textContent = 'Something went wrong sending your inquiry.';
-          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
       });
     })();
   </script>

@@ -11,7 +11,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -25,17 +25,22 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     </div>
   </nav>
 
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
   <!-- HERO -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
     <div class="rise" style="animation-delay: 0.1s;">
       <div class="label mb-14 md:mb-20">§ 01 — Capabilities</div>
     </div>
 
-    <h1 class="display text-[13vw] md:text-[9vw] rise" style="animation-delay: 0.3s;">The thinking. The people.</h1>
-    <h1 class="display text-[13vw] md:text-[9vw] rise mt-2 md:mt-3" style="animation-delay: 0.5s;">The follow-through<span class="dot-accent">.</span></h1>
+    <h1 class="display text-[13vw] md:text-[9vw]">
+      <span class="block rise" style="animation-delay: 0.3s;">The thinking. The people.</span>
+      <span class="block rise mt-2 md:mt-3" style="animation-delay: 0.5s;">The follow-through<span class="dot-accent">.</span></span>
+    </h1>
 
     <p class="mt-8 md:mt-10 max-w-xl text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-      Bring us the challenge, the brief or the idea already taking shape. We'll bring together the team and the plan to move it forward.
+      Bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We'll bring the brains, the crew and the stubborn streak that gets it over the line.
     </p>
 
     <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
@@ -68,17 +73,20 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
       <article class="group fade-in-up fade-delay-1">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/81231b_f938854487ab41fba46ca7431ee726e2~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
+            src="/work/events/event-14.webp"
             alt="Consulting and logistics"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
           <span class="idx text-4xl">01</span>
-          <span class="label">Navigate</span>
+          <span class="label">Build</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Production &amp; Delivery</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we build it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          From venues and suppliers to schedules and on-site decisions, we coordinate the work that turns a plan into a live experience.
+          The part nobody posts about. Venues, permits, suppliers, schedules, trucks, install and teardown. We sweat the logistics so your activation shows up on the day, on time and in one piece.
         </p>
         <a href="/consulting" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           See the playbook <span>→</span>
@@ -88,17 +96,20 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
       <article class="group md:mt-16 fade-in-up fade-delay-2">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/506540_f6e16f054d944fc89c561bd789c3749c~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
+            src="/work/events/event-25.webp"
             alt="Content production"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
-          <span class="idx text-4xl" style="color: var(--magenta);">02</span>
+          <span class="idx text-4xl" style="color: var(--magenta-text);">02</span>
           <span class="label">Capture</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Content Production</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we film it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Photography, film and social-ready edits that give the experience a life beyond the event.
+          Two kinds of shoot, one team. Polished commercial spots for campaigns and media buys, plus photo, film and social captured live at your event. Proof it happened, and that it looked this good.
         </p>
         <a href="/content" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           Explore content <span>→</span>
@@ -108,8 +119,10 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
       <article class="group md:mt-8 fade-in-up fade-delay-3">
         <div class="img-wrap aspect-[4/5] mb-6">
           <img
-            src="https://static.wixstatic.com/media/506540_8f409386c79241a09b85b753d035c24e~mv2.jpg/v1/fit/w_900,h_1125,q_90,enc_avif,quality_auto/file.jpg"
+            src="/work/events/event-26.webp"
             alt="Talent and staffing"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="flex items-baseline justify-between mb-4">
@@ -117,8 +130,9 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
           <span class="label">Represent</span>
         </div>
         <h3 class="display-md text-2xl md:text-3xl mb-3">Brand Ambassadors &amp; Field Management</h3>
+        <p class="label mb-3" style="color: var(--cream);">In short: we staff it</p>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          The people your audience meets matter. We bring together ambassadors, event crews and on-site leads, prepared for the brand and the brief.
+          The faces, not the forklifts. Ambassadors, event crews and field managers who know your product, work the crowd and keep every shift running. Charming on purpose.
         </p>
         <a href="/staffing" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
           Meet the roster <span>→</span>
@@ -149,7 +163,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         </div>
         <h3 class="display-md text-xl md:text-2xl mb-4">Inquiry &amp; Alignment</h3>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Objectives, markets, timelines, on-site requirements. We align before the clock starts so nothing slips between strategy and execution.
+          Objectives, markets, timelines, on-site requirements. We ask the annoying questions early, so nothing slips between the strategy deck and the street.
         </p>
       </div>
       <div class="p-6 md:p-10 md:border-r" style="border-color: var(--line);">
@@ -169,7 +183,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         </div>
         <h3 class="display-md text-xl md:text-2xl mb-4">On-Site Execution</h3>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Load-in to load-out. Talent, guest flow, brand standards, content capture, live troubleshooting. Your brief, delivered with pride.
+          Load-in to load-out. Talent, guest flow, brand standards, content capture, and whatever else the day throws at us. Your brief, delivered, with the photos to prove it.
         </p>
       </div>
     </div>
@@ -181,7 +195,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>

@@ -4,12 +4,20 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Image shown when the page is shared (path under /public). */
+  image?: string;
 }
 
 const {
   title = 'Studio Park — Western Canada\'s experiential production partner',
   description = 'Calgary-based experiential production. Content, staffing, and consulting for agencies activating across Western Canada.',
+  image = '/og-image.jpg',
 } = Astro.props;
+
+// Used for link previews (LinkedIn, Slack, iMessage) and search engines.
+const SITE = 'https://studiopark.ca';
+const canonical = SITE + Astro.url.pathname;
+const shareImage = image.startsWith('http') ? image : SITE + image;
 
 const pathname = Astro.url.pathname;
 const isActive = (path: string): boolean =>
@@ -30,6 +38,19 @@ const navItems = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Park" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -47,8 +68,11 @@ const navItems = [
       rel="stylesheet"
     />
     <title>{title}</title>
+    <!-- If scripts are off, show the content the scroll animations would otherwise reveal -->
+    <noscript><style>.fade-in-up { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
   <body class="min-h-screen">
+    <a href="#main" class="skip-link">Skip to content</a>
     <slot />
 
     <!-- Mobile menu trigger — hidden on md+ -->
@@ -102,7 +126,7 @@ const navItems = [
           </div>
           <div class="flex flex-col gap-2 text-xs mono" style="color: var(--cream-dim);">
             <a href="mailto:hello@studiopark.ca" class="w-fit" style="color: var(--cream-dim);">hello@studiopark.ca</a>
-            <a href="tel:+14039780942" class="w-fit" style="color: var(--cream-dim);">403.978.0942</a>
+            <a href="tel:+14039780454" class="w-fit" style="color: var(--cream-dim);">403.978.0454</a>
           </div>
         </div>
       </nav>
@@ -171,6 +195,66 @@ const navItems = [
         );
 
         targets.forEach((el) => observer.observe(el));
+      })();
+    </script>
+
+    <!-- Image tilt: photos lean gently toward the cursor on hover (mouse only).
+         Works alongside the small zoom defined on .img-wrap in global.css. -->
+    <script is:inline>
+      (function () {
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!fine || calm) return;
+
+        var MAX_DEG = 6;      // tilt on small tiles
+        var MIN_DEG = 1.5;    // tilt on very large photos, so they don't swing wildly
+        var EASE = 0.14;      // how quickly the photo follows the cursor (0-1)
+
+        document.querySelectorAll('.img-wrap, .cg-item').forEach(function (el) {
+          if (el.closest('.filmstrip, .marquee-track, .video-hero')) return; // skip moving strips and video
+
+          var tx = 0, ty = 0, cx = 0, cy = 0, raf = null, active = false;
+
+          function frame() {
+            cx += (tx - cx) * EASE;
+            cy += (ty - cy) * EASE;
+            var settled = Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01;
+            if (!active && settled) {
+              // back to rest: hand control back to the stylesheet
+              el.style.transform = '';
+              el.style.transition = '';
+              el.style.willChange = '';
+              el.style.zIndex = '';
+              raf = null;
+              return;
+            }
+            el.style.transform = 'perspective(900px) rotateX(' + cy.toFixed(2) + 'deg) rotateY(' + cx.toFixed(2) + 'deg)';
+            raf = requestAnimationFrame(frame);
+          }
+
+          el.addEventListener('pointermove', function (e) {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            var r = el.getBoundingClientRect();
+            var max = Math.max(MIN_DEG, Math.min(MAX_DEG, MAX_DEG * 420 / r.width));
+            var px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 (left) to 0.5 (right)
+            var py = (e.clientY - r.top) / r.height - 0.5;
+            tx = px * 2 * max;
+            ty = -py * 2 * max;
+            if (!active) {
+              active = true;
+              el.style.transition = 'none';
+              el.style.willChange = 'transform';
+              el.style.zIndex = '2';
+            }
+            if (!raf) raf = requestAnimationFrame(frame);
+          });
+
+          el.addEventListener('pointerleave', function () {
+            active = false;
+            tx = 0; ty = 0;
+            if (!raf) raf = requestAnimationFrame(frame);
+          });
+        });
       })();
     </script>
   </body>

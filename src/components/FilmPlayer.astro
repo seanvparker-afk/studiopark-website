@@ -1,0 +1,114 @@
+---
+// Click-to-play Vimeo film with a poster still. Shares the `.video-hero`
+// hooks with the case-study hero, so the page's existing inline script
+// swaps the poster for the Vimeo player on click.
+interface Props {
+  id: string;
+  title: string;
+  orientation?: 'horizontal' | 'vertical';
+  poster?: string | null;
+}
+const { id, title, orientation = 'horizontal', poster } = Astro.props;
+const vertical = orientation === 'vertical';
+---
+
+<figure class="film fade-in-up">
+  <div
+    class={`video-hero film-frame ${vertical ? 'film-vertical' : 'film-horizontal'}`}
+    data-video-id={id}
+    data-video-title={title}
+  >
+    <div class="video-hero-still film-still">
+      {poster && <img src={poster} alt={`${title} — film still`} loading="lazy" decoding="async" />}
+      <div class="film-scrim"></div>
+      <div class="film-play-wrap">
+        <button type="button" class="film-play" aria-label={`Play film: ${title}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 3px;" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="film-caption">
+    <span class="label" style="color: var(--accent-text);">Film</span>
+    <span class="label">{title}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .film {
+    margin: 0;
+  }
+  .film-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--bg-lift);
+    cursor: pointer;
+  }
+  .film-horizontal { aspect-ratio: 16 / 9; }
+  .film-vertical   { aspect-ratio: 9 / 16; }
+  .film-still {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s ease;
+  }
+  .film-still img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.02);
+    transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .film-frame:hover .film-still img {
+    transform: scale(1.03);
+  }
+  .film-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19,17,16,0.20) 0%, rgba(19,17,16,0.10) 40%, rgba(19,17,16,0.50) 100%);
+    transition: background 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .film-frame:hover .film-scrim {
+    background: linear-gradient(180deg, rgba(19,17,16,0.10) 0%, rgba(19,17,16,0.05) 40%, rgba(19,17,16,0.40) 100%);
+  }
+  .film-play-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .film-play {
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    box-shadow: 0 14px 40px rgba(213, 68, 32, 0.35);
+    pointer-events: auto;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .film-frame:hover .film-play {
+    transform: scale(1.06);
+  }
+  .film-caption {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    margin-top: 12px;
+  }
+  @media (min-width: 768px) {
+    .film-play { width: 76px; height: 76px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-still img, .film-play, .film-scrim { transition: none; }
+    .film-frame:hover .film-still img, .film-frame:hover .film-play { transform: none; }
+  }
+</style>

@@ -3,39 +3,51 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LetsChatFooter from '../../components/LetsChatFooter.astro';
 import { getCollection } from 'astro:content';
 
-const entries = (await getCollection('work')).sort(
+const entries = (await getCollection('work', (e) => !e.data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-// Reel poster: fetch the Vimeo thumbnail at build time (same oEmbed approach the
-// case-study pages use) so the reel shows a branded poster + click-to-play button
-// instead of an always-loaded player with native mobile chrome.
-const REEL_VIDEO_ID = '1186594762';
-let reelThumbnail: string | null = null;
-try {
-  const res = await fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${REEL_VIDEO_ID}&width=1920`);
-  if (res.ok) {
-    const json = (await res.json()) as { thumbnail_url?: string };
-    reelThumbnail = json.thumbnail_url ?? null;
-  }
-} catch {
-  reelThumbnail = null;
-}
+// The Work page is split into two kinds of project.
+const groups = [
+  {
+    key: 'commercial',
+    title: 'Commercial production.',
+    blurb: 'Concept-led campaigns and branded films. We dreamed them up, shot them and delivered the final cut.',
+    items: entries.filter((e) => e.data.category === 'commercial'),
+  },
+  {
+    key: 'event',
+    title: 'Event activations.',
+    blurb: 'Brand activations inside the biggest festivals out West. We staff them, run them and film them. No second takes.',
+    items: entries.filter((e) => e.data.category === 'event'),
+  },
+].filter((g) => g.items.length > 0);
 
-// Positional layout tuned for the homepage "Selected Work" rhythm.
-// With 6 items we paint a 7/5, 4/4/4, then full-width panoramic cadence.
-// Any extras after position 5 fall through to a uniform 4-col grid.
+// Positional layout for each group's grid. The first six tiles paint a 7/5,
+// 4/4/4, then full-width panoramic cadence; small groups and any leftover
+// tiles are widened so every grid ends on a full row.
 type Layout = { span: string; aspect: string };
-const layoutFor = (i: number): Layout => {
+const WIDE: Layout = { span: 'md:col-span-12', aspect: 'aspect-[16/10] md:aspect-[21/9]' };
+const HALF: Layout = { span: 'md:col-span-6', aspect: 'aspect-[16/11]' };
+const THIRD: Layout = { span: 'md:col-span-4', aspect: 'aspect-[4/5]' };
+const layoutFor = (i: number, n: number): Layout => {
+  if (n === 1) return WIDE;
+  if (n === 2 || n === 4) return HALF;
+  if (n === 3) return THIRD;
+  if (n === 5) return i < 2 ? HALF : THIRD;
   switch (i) {
     case 0: return { span: 'md:col-span-7', aspect: 'aspect-[16/11]' };
     case 1: return { span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto' };
     case 2:
     case 3:
-    case 4: return { span: 'md:col-span-4', aspect: 'aspect-[4/5]' };
-    case 5: return { span: 'md:col-span-12', aspect: 'aspect-[16/10] md:aspect-[21/9]' };
-    default: return { span: 'md:col-span-4', aspect: 'aspect-[4/5]' };
+    case 4: return THIRD;
+    case 5: return WIDE;
   }
+  const leftover = (n - 6) % 3;
+  const inLastRow = leftover !== 0 && i >= n - leftover;
+  if (inLastRow && leftover === 1) return WIDE;
+  if (inLastRow && leftover === 2) return HALF;
+  return THIRD;
 };
 ---
 
@@ -47,7 +59,7 @@ const layoutFor = (i: number): Layout => {
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between"
        style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link active">Work</a></li>
@@ -60,6 +72,9 @@ const layoutFor = (i: number): Layout => {
       YYC
     </div>
   </nav>
+
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
 
   <!-- ===================== HERO ===================== -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-14 md:pb-20">
@@ -80,13 +95,13 @@ const layoutFor = (i: number): Layout => {
     <div class="grid grid-cols-12 gap-6 mt-10 md:mt-14">
       <div class="col-span-12 md:col-span-5">
         <p class="text-[15px] md:text-base leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-          A selection of the experiences we've helped bring to life. Explore the settings, the people and the practical work behind each project, from live production and field teams to the content that carries the story forward.
+          A few things we've built, staffed and filmed. Some started with a storyboard, some with a festival gate swinging open. All of it happened in the real world, in front of real people.
         </p>
       </div>
       <div class="col-span-12 md:col-span-7 flex md:justify-end items-end">
         <div class="mono text-xs flex items-center gap-3" style="color: var(--cream-dim);">
           <span class="h-px w-10" style="background: var(--line);"></span>
-          Sorted by recency — newest activations first.
+          Two kinds of work — commercial production and event activations.
         </div>
       </div>
     </div>
@@ -94,84 +109,47 @@ const layoutFor = (i: number): Layout => {
     <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
   </section>
 
-  <!-- ===================== REEL VIDEO SECTION ===================== -->
-  <section class="relative">
-    <div class="px-6 md:px-10 pt-16 md:pt-24 pb-10 md:pb-14 flex items-end justify-between gap-6 flex-wrap">
-      <div>
-        <div class="label mb-4">§ 02 — Reel / 2025</div>
-        <h2 class="display text-4xl md:text-6xl mb-3 fade-in-up">A year, in motion.</h2>
-        <p class="text-sm md:text-base max-w-md fade-in-up" style="color: var(--cream-dim);">
-          Fifteen activations. Four provinces. Selected moments from 2024 — captured, staffed, and produced by us.
-        </p>
-      </div>
-    </div>
-    <div
-      class="video-hero relative aspect-[16/9] overflow-hidden"
-      data-video-id={REEL_VIDEO_ID}
-      data-video-title="Studio Park — 2024 reel"
-    >
-      <div class="video-hero-still absolute inset-0">
-        {reelThumbnail && (
-          <img
-            src={reelThumbnail}
-            alt="Studio Park 2024 reel — selected moments"
-            class="absolute inset-0 w-full h-full object-cover"
-            style="filter: saturate(0.92) contrast(1.02);"
-          />
-        )}
-        <div class="video-hero-scrim absolute inset-0" style="background: linear-gradient(180deg, rgba(19,17,16,0.45) 0%, rgba(19,17,16,0.10) 35%, rgba(19,17,16,0.65) 100%);"></div>
-
-        <!-- Center play button -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div class="relative flex items-center justify-center">
-            <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.3); width: 130px; height: 130px;"></span>
-            <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.2); width: 130px; height: 130px; animation-delay: 1.2s;"></span>
-            <button
-              type="button"
-              class="video-hero-play relative w-20 h-20 md:w-28 md:h-28 rounded-full flex items-center justify-center pointer-events-auto"
-              style="background: var(--accent); box-shadow: 0 20px 60px rgba(213,68,32,0.35);"
-              aria-label="Play Studio Park 2024 reel"
-            >
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </button>
-          </div>
+  <!-- ===================== PORTFOLIO — grouped by kind of work ===================== -->
+  {groups.map((group, g) => (
+    <section class={`px-6 md:px-10 ${g === 0 ? 'pt-4 md:pt-6' : 'pt-20 md:pt-28'} ${g === groups.length - 1 ? 'pb-24 md:pb-36' : ''}`}>
+      {g > 0 && <div class="h-px mb-10 md:mb-14" style="background: var(--line);"></div>}
+      <div class="grid grid-cols-12 gap-6 mb-10 md:mb-14 items-end">
+        <div class="col-span-12 md:col-span-7">
+          <div class="label mb-4">§ {String(g + 2).padStart(2, '0')} — {group.items.length.toString().padStart(2, '0')} {group.items.length === 1 ? 'Project' : 'Projects'}</div>
+          <h2 class="display text-4xl md:text-6xl fade-in-up">{group.title.slice(0, -1)}<span class="dot-accent">.</span></h2>
+        </div>
+        <div class="col-span-12 md:col-span-4 md:col-start-9">
+          <p class="text-sm md:text-base fade-in-up" style="color: var(--cream-dim);">{group.blurb}</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO GRID ===================== -->
-  <section class="px-6 md:px-10 pb-24 md:pb-36">
-    <div class="label mb-10 md:mb-14">§ 03 — Explore the Projects</div>
-    <div class="grid grid-cols-12 gap-4 md:gap-5">
-      {entries.map((entry, i) => {
-        const { span, aspect } = layoutFor(i);
-        const img = entry.data.thumbImage ?? entry.data.heroImage;
-        return (
-          <a
-            href={`/work/${entry.id}`}
-            class={`col-span-12 ${span} group relative img-wrap ${aspect} block fade-in-up fade-delay-${(i % 6) + 1}`}
-          >
-            <img src={img} alt={entry.data.heroAlt} />
-            <figcaption class="caption absolute bottom-0 left-0 right-0 p-5 md:p-6 flex items-end justify-between gap-4">
-              <div>
-                <div class="label mb-1">Case / {entry.data.caseNumber}</div>
-                <div class="display-md text-lg md:text-xl">{entry.data.title}</div>
-                <div class="label mt-2" style="color: var(--cream-dim);">
-                  {entry.data.locations.join(' · ')}
+      <div class="grid grid-cols-12 gap-4 md:gap-5">
+        {group.items.map((entry, i) => {
+          const { span, aspect } = layoutFor(i, group.items.length);
+          const img = entry.data.thumbImage ?? entry.data.heroImage;
+          return (
+            <a
+              href={`/work/${entry.id}`}
+              class={`col-span-12 ${span} group relative img-wrap ${aspect} block fade-in-up fade-delay-${(i % 6) + 1}`}
+            >
+              <img src={img} alt={entry.data.heroAlt} style={`object-position: ${entry.data.thumbPosition !== 'center' ? entry.data.thumbPosition : entry.data.heroPosition};`} loading="lazy" decoding="async" />
+              <figcaption class="caption absolute bottom-0 left-0 right-0 p-5 md:p-6 flex items-end justify-between gap-4">
+                <div>
+                  <div class="label mb-1">Case / {entry.data.caseNumber}</div>
+                  <div class="display-md text-lg md:text-xl">{entry.data.title}</div>
+                  <div class="label mt-2" style="color: var(--cream-dim);">
+                    {entry.data.locations.join(' · ')}
+                  </div>
                 </div>
-              </div>
-              <div class="mono text-xs hidden md:block" style="color: var(--cream-dim);">
-                {entry.data.year}
-              </div>
-            </figcaption>
-          </a>
-        );
-      })}
-    </div>
-  </section>
+                <div class="mono text-xs hidden md:block" style="color: var(--cream-dim);">
+                  {entry.data.year}
+                </div>
+              </figcaption>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
 
   <LetsChatFooter />
 
@@ -179,7 +157,7 @@ const layoutFor = (i: number): Layout => {
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>
@@ -217,62 +195,4 @@ const layoutFor = (i: number): Layout => {
     </div>
   </footer>
 
-<style>
-  /* Reel click-to-play poster (same pattern as the homepage/case-study hero) */
-  .video-hero {
-    cursor: pointer;
-  }
-  .video-hero-still {
-    transition: opacity 0.3s ease;
-  }
-  .video-hero-play,
-  .video-hero-scrim {
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-                background 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .video-hero:hover .video-hero-play {
-    transform: scale(1.05);
-  }
-  .video-hero:hover .video-hero-scrim {
-    background: linear-gradient(180deg, rgba(19,17,16,0.30) 0%, rgba(19,17,16,0.05) 35%, rgba(19,17,16,0.55) 100%);
-  }
-</style>
-
-<script is:inline>
-  document.querySelectorAll('.video-hero[data-video-id]').forEach((hero) => {
-    const videoId = hero.getAttribute('data-video-id');
-    const videoTitle = hero.getAttribute('data-video-title') || 'Studio Park reel';
-    const still = hero.querySelector('.video-hero-still');
-    if (!videoId || !still) return;
-
-    let played = false;
-    const play = (e) => {
-      if (e && e.target.closest('a')) return;
-      if (played) return;
-      played = true;
-
-      // JS-created elements don't get Astro's scoped cid attributes, so style the
-      // iframe inline rather than via a class rule.
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://player.vimeo.com/video/' + videoId + '?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479';
-      iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.setAttribute('title', videoTitle);
-      iframe.setAttribute('frameborder', '0');
-      iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
-
-      hero.insertBefore(iframe, still);
-
-      still.style.opacity = '0';
-      still.style.pointerEvents = 'none';
-      hero.style.cursor = 'default';
-
-      setTimeout(() => {
-        still.style.visibility = 'hidden';
-      }, 300);
-    };
-
-    hero.addEventListener('click', play);
-  });
-</script>
 </BaseLayout>

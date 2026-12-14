@@ -10,7 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -23,6 +23,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       YYC
     </div>
   </nav>
+
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
 
   <!-- HERO -->
   <section class="px-6 pt-36 md:pt-48 pb-16 md:pb-24">
@@ -62,7 +65,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </p>
         </div>
         <div class="fade-in-up fade-delay-2">
-          <div class="idx text-3xl mb-4" style="color: var(--magenta);">02</div>
+          <div class="idx text-3xl mb-4" style="color: var(--magenta-text);">02</div>
           <h3 class="display-md text-2xl mb-3">Charismatic</h3>
           <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
             Strangers become customers because of you. The brand voice lands when you're delivering it.
@@ -76,7 +79,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </p>
         </div>
         <div class="fade-in-up fade-delay-4">
-          <div class="idx text-3xl mb-4" style="color: var(--magenta);">04</div>
+          <div class="idx text-3xl mb-4" style="color: var(--magenta-text);">04</div>
           <h3 class="display-md text-2xl mb-3">Brand-curious</h3>
           <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
             You read the briefing notes before the activation. You ask the questions that make the work better.
@@ -115,17 +118,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <div class="space-y-8">
               <div class="field">
                 <label class="field-label" for="fullName">Full Name *</label>
-                <input class="input" type="text" id="fullName" name="fullName" required placeholder="First and last" />
+                <input class="input" type="text" id="fullName" name="fullName" autocomplete="name" required placeholder="First and last" />
                 <span class="field-error" data-error-for="fullName"></span>
               </div>
               <div class="field">
                 <label class="field-label" for="email">Email *</label>
-                <input class="input" type="email" id="email" name="email" required placeholder="you@example.com" />
+                <input class="input" type="email" id="email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="you@example.com" />
                 <span class="field-error" data-error-for="email"></span>
               </div>
               <div class="field">
                 <label class="field-label" for="phone">Phone *</label>
-                <input class="input" type="tel" id="phone" name="phone" required placeholder="403.555.0142" />
+                <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="403.555.0142" />
                 <span class="field-error" data-error-for="phone"></span>
               </div>
               <div class="field">
@@ -146,7 +149,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               </div>
               <div id="city-other-wrapper" class="field" hidden>
                 <label class="field-label" for="cityOther">Specify your market</label>
-                <input class="input" type="text" id="cityOther" name="cityOther" placeholder="City, province" />
+                <input class="input" type="text" id="cityOther" name="cityOther" autocomplete="address-level2" placeholder="City, province" />
               </div>
               <div class="field">
                 <label class="age-confirm flex items-start gap-3 cursor-pointer">
@@ -213,7 +216,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               </div>
               <div class="field">
                 <label class="field-label" for="skills">Specialty skills</label>
-                <input class="input" type="text" id="skills" name="skills" placeholder="Bartending, on-camera, food-handling certified, photography, mixology, sign language interpretation, etc." />
+                <input class="input" type="text" id="skills" name="skills" autocomplete="off" placeholder="Bartending, on-camera, food-handling certified, photography, mixology, sign language interpretation, etc." />
               </div>
               <div class="field">
                 <label class="field-label">Reliable transportation *</label>
@@ -260,7 +263,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <div class="space-y-8">
               <div class="field">
                 <label class="field-label" for="portfolio">Portfolio / Instagram / LinkedIn</label>
-                <input class="input" type="text" id="portfolio" name="portfolio" placeholder="@yourhandle or full URL" />
+                <input class="input" type="text" id="portfolio" name="portfolio" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="@yourhandle or full URL" />
               </div>
               <div class="field">
                 <label class="field-label" for="hearAbout">How did you hear about Studio Park?</label>
@@ -293,7 +296,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- Success state (replaces form on successful submit) -->
       <div id="form-thanks" hidden>
-        <div class="label mb-6" style="color: var(--accent);">§ — Application received</div>
+        <div class="label mb-6" style="color: var(--accent-text);">§ — Application received</div>
         <h2 class="display-md text-3xl md:text-5xl mb-6">Thanks — we've got it.</h2>
         <p class="text-[15px] md:text-base leading-relaxed mb-10" style="color: var(--cream-dim);">
           The Studio Park team reviews every application personally. We'll be in touch within one business day.
@@ -317,7 +320,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>
@@ -385,7 +388,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       letter-spacing: 0.02em;
     }
     .field-error[data-show="true"] {
-      color: var(--accent);
+      color: var(--accent-text);
     }
     #form-error {
       padding: 16px 20px;
@@ -538,7 +541,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         form.elements._replyto.value = form.elements.email.value.trim();
 
         submitBtn.disabled = true;
-        submitLabel.textContent = 'Sending...';
+        submitLabel.textContent = 'Sending…';
         status.textContent = 'Sending your application.';
 
         try {

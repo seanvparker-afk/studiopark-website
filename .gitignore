@@ -24,3 +24,10 @@ pnpm-debug.log*
 .idea/
 .vercel
 public/videos/public/videos/
+
+# raw photo sources (web-ready copies live in public/work/)
+public/KUMA/
+public/Makers Of Pursuit/
+
+# Unblurred source photos. Never publish these.
+_originals/

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LetsChatFooter from '../../components/LetsChatFooter.astro';
+import Collage from '../../components/Collage.astro';
+import FilmPlayer from '../../components/FilmPlayer.astro';
+import EventCaseStudy from '../../components/EventCaseStudy.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,14 +21,23 @@ export async function getStaticPaths() {
     }
   };
 
-  const entries = await getCollection('work');
+  // Drafts get no page and never appear as related work.
+  const entries = await getCollection('work', (e) => !e.data.draft);
   return await Promise.all(
     entries.map(async (entry) => {
       const videoId = entry.data.videoId;
       const vimeoThumbnail = videoId ? await fetchVimeoThumbnail(videoId) : null;
+      // Posters for any films inside chapters, keyed by Vimeo ID.
+      const filmIds = (entry.data.chapters ?? []).flatMap((c) => c.videos.map((v) => v.id));
+      const filmThumbnails: Record<string, string | null> = {};
+      await Promise.all(
+        filmIds.map(async (id) => {
+          filmThumbnails[id] = await fetchVimeoThumbnail(id);
+        })
+      );
       return {
         params: { slug: entry.id },
-        props: { entry, all: entries, vimeoThumbnail },
+        props: { entry, all: entries, vimeoThumbnail, filmThumbnails },
       };
     })
   );
@@ -35,17 +47,53 @@ type Props = {
   entry: CollectionEntry<'work'>;
   all: CollectionEntry<'work'>[];
   vimeoThumbnail: string | null;
+  filmThumbnails: Record<string, string | null>;
 };
 
-const { entry, all, vimeoThumbnail } = Astro.props as Props;
+const { entry, all, vimeoThumbnail, filmThumbnails } = Astro.props as Props;
 const { Content } = await render(entry);
 const data = entry.data;
-const useVideoHero = !!(data.videoId && vimeoThumbnail);
+// Still image shown before the hero video plays. Falls back to heroImage if
+// the Vimeo thumbnail is unavailable (or the entry asks for its own image).
+const heroStill = data.videoPoster === 'hero' ? data.heroImage : (vimeoThumbnail ?? data.heroImage);
+const useVideoHero = !!(data.videoId && heroStill);
 
 const related = all
   .filter((e) => e.id !== entry.id)
-  .sort((a, b) => a.data.order - b.data.order)
+  .sort(
+    (a, b) =>
+      Number(b.data.category === data.category) - Number(a.data.category === data.category) ||
+      a.data.order - b.data.order
+  )
   .slice(0, 3);
+
+// Optional extended sections. Section numbers (§ 02, § 03…) are assigned in
+// page order so they stay sequential whichever sections a case study uses.
+const chapters = data.chapters ?? [];
+const hasChapters = chapters.length > 0;
+const hasGallery = data.gallery.length > 0;
+const hasDelivered = !!(data.deliverables?.length || data.credits?.length);
+let sectionCount = 1; // § 01 is always The Brief
+const nextSection = () => String(++sectionCount).padStart(2, '0');
+const chaptersNo = hasChapters ? nextSection() : '';
+const galleryNo = hasGallery ? nextSection() : '';
+const deliveredNo = hasDelivered ? nextSection() : '';
+let relatedNo = related.length > 0 ? nextSection() : '';
+
+// Event case studies use their own "field report" layout (EventCaseStudy.astro)
+// with its own section order, so they get their own numbering.
+const isEvent = data.category === 'event';
+const eventNumbers = { circuit: '', ground: '', floor: '', recap: '' };
+if (isEvent) {
+  let n = 1;
+  const next = () => String(++n).padStart(2, '0');
+  if (data.events?.length) eventNumbers.circuit = next();
+  eventNumbers.ground = next();
+  const hasFilms = !!data.videoId || chapters.some((c) => c.videos.length > 0);
+  if (hasGallery || import.meta.env.DEV) eventNumbers.floor = next();
+  if (hasFilms) eventNumbers.recap = next();
+  relatedNo = related.length > 0 ? next() : '';
+}
 
 // Tailwind-safe aspect class map — literals so JIT picks them up.
 const aspectClass = (a: string): string => {
@@ -68,7 +116,7 @@ const aspectClass = (a: string): string => {
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between"
        style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link active">Work</a></li>
@@ -82,6 +130,17 @@ const aspectClass = (a: string): string => {
     </div>
   </nav>
 
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
+  {isEvent && (
+    <EventCaseStudy entry={entry} vimeoThumbnail={vimeoThumbnail} filmThumbnails={filmThumbnails} numbers={eventNumbers}>
+      <Content />
+    </EventCaseStudy>
+  )}
+
+  {!isEvent && (
+  <Fragment>
   <!-- ===================== HERO ===================== -->
   <section class="relative pt-24 md:pt-0">
     {useVideoHero ? (
@@ -92,10 +151,11 @@ const aspectClass = (a: string): string => {
       >
         <div class="video-hero-still absolute inset-0">
           <img
-            src={vimeoThumbnail!}
+            src={heroStill}
             alt={data.heroAlt}
             class="absolute inset-0 w-full h-full object-cover"
-            style="filter: saturate(0.92) contrast(1.02);"
+            style={`filter: saturate(0.92) contrast(1.02); object-position: ${data.heroPosition};`}
+            decoding="async"
           />
           <div class="video-hero-scrim absolute inset-0" style="background: linear-gradient(180deg, rgba(19,17,16,0.55) 0%, rgba(19,17,16,0.15) 30%, rgba(19,17,16,0.85) 100%);"></div>
 
@@ -103,11 +163,11 @@ const aspectClass = (a: string): string => {
           <div class="absolute top-32 md:top-40 left-6 md:left-10 right-6 md:right-10 flex items-start justify-between pointer-events-none">
             <div class="rise" style="animation-delay: 0.2s;">
               <div class="label mb-2" style="color: var(--cream);">Case / {data.caseNumber}</div>
-              <a href="/work" class="label nav-link pointer-events-auto" style="color: var(--cream-dim);">← Back to work</a>
+              <a href="/work" class="label nav-link pointer-events-auto" style="color: var(--cream);">← Back to work</a>
             </div>
             <div class="text-right rise" style="animation-delay: 0.3s;">
               <div class="label mb-2" style="color: var(--cream);">{data.year}</div>
-              <div class="label" style="color: var(--cream-dim);">{data.locations.join(' · ')}</div>
+              <div class="label" style="color: var(--cream);">{data.locations.join(' · ')}</div>
             </div>
           </div>
 
@@ -138,7 +198,7 @@ const aspectClass = (a: string): string => {
               <div class="mt-4 md:mt-6 flex flex-wrap gap-x-4 gap-y-2 rise" style="animation-delay: 0.6s;">
                 {data.subEvents.map((e, i) => (
                   <>
-                    {i > 0 && <span class="mono text-sm" style="color: var(--accent);">/</span>}
+                    {i > 0 && <span class="mono text-sm" style="color: var(--accent-text);">/</span>}
                     <span class="display-md text-base md:text-xl" style="color: var(--cream);">{e}</span>
                   </>
                 ))}
@@ -153,19 +213,20 @@ const aspectClass = (a: string): string => {
           src={data.heroImage}
           alt={data.heroAlt}
           class="absolute inset-0 w-full h-full object-cover"
-          style="filter: saturate(0.92) contrast(1.02) brightness(0.78);"
+          style={`filter: saturate(0.92) contrast(1.02) brightness(0.78); object-position: ${data.heroPosition};`}
+          decoding="async"
         />
-        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,17,16,0.55) 0%, rgba(19,17,16,0.15) 30%, rgba(19,17,16,0.85) 100%);"></div>
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,17,16,0.70) 0%, rgba(19,17,16,0.20) 38%, rgba(19,17,16,0.85) 100%);"></div>
 
         <!-- Top meta -->
         <div class="absolute top-32 md:top-40 left-6 md:left-10 right-6 md:right-10 flex items-start justify-between">
           <div class="rise" style="animation-delay: 0.2s;">
             <div class="label mb-2" style="color: var(--cream);">Case / {data.caseNumber}</div>
-            <a href="/work" class="label nav-link" style="color: var(--cream-dim);">← Back to work</a>
+            <a href="/work" class="label nav-link" style="color: var(--cream);">← Back to work</a>
           </div>
           <div class="text-right rise" style="animation-delay: 0.3s;">
             <div class="label mb-2" style="color: var(--cream);">{data.year}</div>
-            <div class="label" style="color: var(--cream-dim);">{data.locations.join(' · ')}</div>
+            <div class="label" style="color: var(--cream);">{data.locations.join(' · ')}</div>
           </div>
         </div>
 
@@ -178,7 +239,7 @@ const aspectClass = (a: string): string => {
             <div class="mt-4 md:mt-6 flex flex-wrap gap-x-4 gap-y-2 rise" style="animation-delay: 0.6s;">
               {data.subEvents.map((e, i) => (
                 <>
-                  {i > 0 && <span class="mono text-sm" style="color: var(--accent);">/</span>}
+                  {i > 0 && <span class="mono text-sm" style="color: var(--accent-text);">/</span>}
                   <span class="display-md text-base md:text-xl" style="color: var(--cream);">{e}</span>
                 </>
               ))}
@@ -221,7 +282,7 @@ const aspectClass = (a: string): string => {
   </section>
 
   <!-- ===================== BRIEF + NARRATIVE ===================== -->
-  <section class="px-6 md:px-10 py-20 md:py-32">
+  <section class={`px-6 md:px-10 pt-20 md:pt-32 ${hasChapters ? 'pb-14 md:pb-20' : 'pb-20 md:pb-32'}`}>
     <div class="grid grid-cols-12 gap-6 md:gap-10">
       <div class="col-span-12 md:col-span-4">
         <div class="label mb-5">§ 01 — The Brief</div>
@@ -254,12 +315,82 @@ const aspectClass = (a: string): string => {
     </section>
   )}
 
+  <!-- ===================== CHAPTERS (write-up + collage) ===================== -->
+  {hasChapters && (
+    <section class="px-6 md:px-10 pb-20 md:pb-32">
+      <div class="h-px mb-14 md:mb-20" style="background: var(--line);"></div>
+      {chapters.length > 1 ? (
+        <div class="flex items-end justify-between mb-14 md:mb-20 flex-wrap gap-4">
+          <div>
+            <div class="label mb-3">§ {chaptersNo} — The Work</div>
+            <h2 class="display-md text-3xl md:text-5xl fade-in-up">How it came together.</h2>
+          </div>
+          <div class="mono text-xs" style="color: var(--cream-dim);">
+            {chapters.length.toString().padStart(2, '0')} chapters
+          </div>
+        </div>
+      ) : (
+        <div class="label mb-5">§ {chaptersNo} — The Work</div>
+      )}
+
+      <div class="space-y-24 md:space-y-36">
+        {chapters.map((chapter, i) => (
+          <article>
+            <div class="grid grid-cols-12 gap-6 md:gap-10 mb-8 md:mb-12">
+              <div class="col-span-12 md:col-span-6">
+                {chapters.length > 1 && <div class="idx text-4xl md:text-5xl mb-3">{String(i + 1).padStart(2, '0')}</div>}
+                <h3 class="display-md text-3xl md:text-5xl fade-in-up">{chapter.title}</h3>
+              </div>
+              <div class="col-span-12 md:col-span-5 md:col-start-8 flex items-end">
+                <p class="text-base md:text-lg leading-relaxed fade-in-up" style="color: var(--cream-dim);">
+                  {chapter.body}
+                </p>
+              </div>
+            </div>
+            {(() => {
+              const wide = chapter.videos.filter((v) => v.orientation === 'horizontal');
+              const tall = chapter.videos.filter((v) => v.orientation === 'vertical');
+              const hasImages = chapter.images.length > 0;
+              return (
+                <>
+                  {wide.length > 0 && (
+                    <div class={`grid grid-cols-1 ${wide.length > 1 ? 'md:grid-cols-2' : ''} gap-x-[10px] md:gap-x-4 gap-y-6 mb-6 md:mb-8`}>
+                      {wide.map((v) => (
+                        <FilmPlayer id={v.id} title={v.title} orientation="horizontal" poster={filmThumbnails[v.id] ?? v.poster} />
+                      ))}
+                    </div>
+                  )}
+                  {tall.length > 0 ? (
+                    <div class="grid grid-cols-12 gap-x-[10px] md:gap-x-4 gap-y-6">
+                      <div class={`col-span-12 ${hasImages ? 'md:col-span-4' : 'md:col-span-12'} grid ${tall.length > 1 || !hasImages ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1'} gap-[10px] md:gap-4 content-start`}>
+                        {tall.map((v) => (
+                          <FilmPlayer id={v.id} title={v.title} orientation="vertical" poster={filmThumbnails[v.id] ?? v.poster} />
+                        ))}
+                      </div>
+                      {hasImages && (
+                        <div class="col-span-12 md:col-span-8">
+                          <Collage images={chapter.images} />
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    hasImages && <Collage images={chapter.images} />
+                  )}
+                </>
+              );
+            })()}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
   <!-- ===================== GALLERY ===================== -->
-  {data.gallery.length > 0 && (
+  {hasGallery && (
     <section class="px-6 md:px-10 py-20 md:py-32">
       <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
         <div>
-          <div class="label mb-3">§ 02 — On Site</div>
+          <div class="label mb-3">§ {galleryNo} — On Site</div>
           <h2 class="display-md text-3xl md:text-5xl fade-in-up">Selected frames.</h2>
         </div>
         <div class="mono text-xs" style="color: var(--cream-dim);">
@@ -269,11 +400,48 @@ const aspectClass = (a: string): string => {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
         {data.gallery.map((img) => (
           <figure class={`img-wrap ${aspectClass(img.aspect)}`}>
-            <img src={img.src} alt={img.alt} />
+            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>
     </section>
+  )}
+
+  <!-- ===================== DELIVERED + CREDITS ===================== -->
+  {hasDelivered && (
+    <section class="px-6 md:px-10 py-16 md:py-24 border-t" style="border-color: var(--line); background: var(--bg-lift);">
+      <div class="grid grid-cols-12 gap-6 md:gap-10">
+        <div class="col-span-12 md:col-span-4">
+          <div class="label mb-3">§ {deliveredNo} — Delivered</div>
+          <h2 class="display-md text-3xl md:text-5xl fade-in-up">What we handed over.</h2>
+        </div>
+        <div class="col-span-12 md:col-span-7 md:col-start-6">
+          {data.deliverables && data.deliverables.length > 0 && (
+            <ul>
+              {data.deliverables.map((d, i) => (
+                <li class="flex items-baseline gap-5 py-4 border-t" style="border-color: var(--line);">
+                  <span class="mono text-xs" style="color: var(--accent-text);">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="text-base md:text-lg" style="color: var(--cream);">{d}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {data.credits && data.credits.length > 0 && (
+            <dl class="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+              {data.credits.map((c) => (
+                <div>
+                  <dt class="label mb-2">{c.label}</dt>
+                  <dd class="display-md text-lg">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  </Fragment>
   )}
 
   <!-- ===================== RELATED ===================== -->
@@ -281,7 +449,7 @@ const aspectClass = (a: string): string => {
     <section class="px-6 md:px-10 py-20 md:py-28 border-t" style="border-color: var(--line);">
       <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
         <div>
-          <div class="label mb-3">§ 03 — Related Work</div>
+          <div class="label mb-3">§ {relatedNo} — Related Work</div>
           <h2 class="display-md text-3xl md:text-5xl fade-in-up">More from the road.</h2>
         </div>
         <a href="/work" class="label nav-link">All work →</a>
@@ -289,7 +457,7 @@ const aspectClass = (a: string): string => {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {related.map((r) => (
           <a href={`/work/${r.id}`} class="group relative img-wrap aspect-[4/5] block">
-            <img src={r.data.thumbImage ?? r.data.heroImage} alt={r.data.heroAlt} />
+            <img src={r.data.thumbImage ?? r.data.heroImage} alt={r.data.heroAlt} loading="lazy" decoding="async" />
             <figcaption class="caption absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between gap-4">
               <div>
                 <div class="label mb-1">Case / {r.data.caseNumber}</div>
@@ -314,7 +482,7 @@ const aspectClass = (a: string): string => {
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>
@@ -363,6 +531,7 @@ const aspectClass = (a: string): string => {
 
   .video-hero {
     cursor: pointer;
+    transition: aspect-ratio 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .video-hero-still {
     transition: opacity 0.3s ease;
@@ -388,6 +557,28 @@ const aspectClass = (a: string): string => {
     if (!videoId || !still) return;
 
     let played = false;
+    let iframe = null;
+    let onMessage = null;
+    // The page hero is a wide 21:9 banner, but the films are 16:9. While a
+    // video plays, the hero grows to 16:9 so the picture fills the full width
+    // with no black bars. (Chapter films already match their frame.)
+    const isPageHero = !hero.classList.contains('film-frame');
+
+    // Put the poster back — used when the video ends, so Vimeo's
+    // "More from…" end screen never shows.
+    const reset = () => {
+      if (onMessage) window.removeEventListener('message', onMessage);
+      onMessage = null;
+      if (iframe) iframe.remove();
+      iframe = null;
+      still.style.visibility = '';
+      still.style.opacity = '';
+      still.style.pointerEvents = '';
+      hero.style.cursor = '';
+      if (isPageHero) hero.style.aspectRatio = '';
+      played = false;
+    };
+
     const play = (e) => {
       // Don't intercept clicks on the back-to-work link or other anchors.
       if (e && e.target.closest('a')) return;
@@ -397,13 +588,35 @@ const aspectClass = (a: string): string => {
       // Inline positioning: Astro scopes <style> rules with data-astro-cid-* at
       // build time, but JS-created elements don't get those attributes — so a
       // class-based rule would never match. Inline styles bypass scoping.
-      const iframe = document.createElement('iframe');
+      iframe = document.createElement('iframe');
       iframe.src = 'https://player.vimeo.com/video/' + videoId + '?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479';
       iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share');
+      iframe.setAttribute('allowfullscreen', '');
       iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframe.setAttribute('title', videoTitle);
       iframe.setAttribute('frameborder', '0');
       iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+
+      // Listen to the Vimeo player so we know when the video finishes.
+      const frame = iframe;
+      onMessage = (ev) => {
+        if (ev.origin !== 'https://player.vimeo.com' || ev.source !== frame.contentWindow) return;
+        let msg = ev.data;
+        if (typeof msg === 'string') {
+          try { msg = JSON.parse(msg); } catch { return; }
+        }
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.event === 'ready') {
+          ['ended', 'finish'].forEach((name) => {
+            frame.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: name }), 'https://player.vimeo.com');
+          });
+        } else if (msg.event === 'ended' || msg.event === 'finish') {
+          reset();
+        }
+      };
+      window.addEventListener('message', onMessage);
+
+      if (isPageHero) hero.style.aspectRatio = '16 / 9';
 
       // Insert iframe BEFORE the still so it sits behind in stacking order;
       // the still then fades on top, revealing the playing iframe underneath.
@@ -414,7 +627,7 @@ const aspectClass = (a: string): string => {
       hero.style.cursor = 'default';
 
       setTimeout(() => {
-        still.style.visibility = 'hidden';
+        if (played) still.style.visibility = 'hidden';
       }, 300);
     };
 

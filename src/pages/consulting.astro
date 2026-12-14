@@ -92,7 +92,7 @@ const CALGARY: CityDef = {
 const OPS: CityDef[] = [
   { id: 'vancouver', name: 'Vancouver', region: 'BC',
     lat: 49.2827, lon: -123.1207,
-    coverage: 'Full roster · 48h response',
+    coverage: 'Full roster',
     fontSize: 16, dotR: 5, hitR: 24, pulseR: 22,
     labelDx: -10, nameDy: -23, regionDy: -7, labelAnchor: 'end',
     cardDx: -187, cardDy: 22 },
@@ -110,7 +110,7 @@ const OPS: CityDef[] = [
     cardDx: 15, cardDy: 35 },
   { id: 'edmonton', name: 'Edmonton', region: 'AB',
     lat: 53.5461, lon: -113.4938,
-    coverage: 'Full roster · 48h response',
+    coverage: 'Full roster',
     fontSize: 16, dotR: 5, hitR: 24, pulseR: 22,
     labelDx: 10, nameDy: -23, regionDy: -7, labelAnchor: 'start',
     cardDx: 15, cardDy: -54 },
@@ -151,7 +151,7 @@ const cities = OPS.map(project);
   <!-- NAV -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
     <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" />
+      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
     </a>
     <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
       <li><a href="/work" class="nav-link">Work</a></li>
@@ -165,6 +165,9 @@ const cities = OPS.map(project);
     </div>
   </nav>
 
+  <!-- Skip link lands here (see BaseLayout) -->
+  <span id="main" tabindex="-1"></span>
+
   <!-- HERO -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-10 overflow-hidden">
     <div class="flex items-start justify-between mb-14 md:mb-20">
@@ -177,16 +180,17 @@ const cities = OPS.map(project);
       </div>
     </div>
 
-    <h1 class="display text-[20vw] md:text-[14vw] rise" style="animation-delay: 0.3s;">From plan to</h1>
+    <h1 class="sr-only">From plan to showtime.</h1>
+    <div aria-hidden="true" class="display text-[20vw] md:text-[14vw] rise" style="animation-delay: 0.3s;">From plan to</div>
     <div class="flex items-end justify-between gap-8 mt-2 md:mt-3">
-      <h1 class="display text-[20vw] md:text-[14vw] rise" style="animation-delay: 0.5s;">showtime<span class="dot-accent">.</span></h1>
+      <div aria-hidden="true" class="display text-[20vw] md:text-[14vw] rise" style="animation-delay: 0.5s;">showtime<span class="dot-accent">.</span></div>
       <p class="hidden md:block max-w-sm text-[15px] leading-relaxed pb-5 fade-in-up" style="color: var(--cream-dim);">
-        A strong experience depends on the details working together. We coordinate the planning, suppliers, schedules and on-site delivery that bring an activation to life. Whether you need a production lead or support with a specific part of the programme, we build the scope around the job.
+        Great activations run on boring details done well. We handle the planning, suppliers, schedules and on-site delivery that take yours from a deck to a real thing in a real place. Need a production lead, or just help with one stubborn piece? We scope it to the job.
       </p>
     </div>
 
     <p class="md:hidden mt-6 text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-      A strong experience depends on the details working together. We coordinate the planning, suppliers, schedules and on-site delivery that bring an activation to life. Whether you need a production lead or support with a specific part of the programme, we build the scope around the job.
+      Great activations run on boring details done well. We handle the planning, suppliers, schedules and on-site delivery that take yours from a deck to a real thing in a real place. Need a production lead, or just help with one stubborn piece? We scope it to the job.
     </p>
 
     <div class="h-px widen mt-14 md:mt-20" style="background: var(--line); animation-delay: 0.9s;"></div>
@@ -318,7 +322,7 @@ const cities = OPS.map(project);
       <div class="cap-cell fade-in-up fade-delay-4">
         <div class="label mb-4">04</div>
         <h3 class="display-md text-lg mb-2">Live delivery</h3>
-        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Load-in, crew coordination, programme oversight and pack-down, with contingency planning for the practical realities of an event.</p>
+        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Load-in, crew coordination, programme oversight and pack-down, with a plan B for whatever the day throws at us. And usually a plan C.</p>
       </div>
     </div>
   </section>
@@ -357,14 +361,14 @@ const cities = OPS.map(project);
 
       <div class="tier featured">
         <div class="flex items-baseline justify-between mb-6">
-          <span class="label" style="color: var(--accent);">Tier 02 · Most common</span>
+          <span class="label" style="color: var(--accent-text);">Tier 02 · Most common</span>
           <span class="idx text-3xl">B</span>
         </div>
         <h3 class="display-md text-2xl mb-3">Seasonal Retainer</h3>
         <p class="text-[14px] leading-relaxed mb-5" style="color: var(--cream-dim);">
           Dedicated support through a campaign season. Calgary Stampede. Grey Cup. Summer festival circuit. Ski season.
         </p>
-        <div class="mono text-xs mb-6" style="color: var(--accent);">From $8,500/mo · 3–6 month term</div>
+        <div class="mono text-xs mb-6" style="color: var(--accent-text);">From $8,500/mo · 3–6 month term</div>
         <ul class="flex-1">
           <li>Everything in Tier A</li>
           <li>Multi-activation, multi-market</li>
@@ -429,7 +433,7 @@ const cities = OPS.map(project);
           </p>
         </div>
         <div class="reason">
-          <span class="idx text-5xl" style="color: var(--magenta);">02</span>
+          <span class="idx text-5xl" style="color: var(--magenta-text);">02</span>
           <h4 class="display-md text-xl mt-4 mb-3">Venues aren't objective</h4>
           <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
             The sales deck from a venue is not the same as the truth from the load-in crew. We know who oversells capacity, who skimps on power, and who comes through when the weather turns.
@@ -446,7 +450,7 @@ const cities = OPS.map(project);
 
       <div>
         <div class="reason">
-          <span class="idx text-5xl" style="color: var(--magenta);">04</span>
+          <span class="idx text-5xl" style="color: var(--magenta-text);">04</span>
           <h4 class="display-md text-xl mt-4 mb-3">Travel risk disappears</h4>
           <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
             No weather-delayed flights. No rental truck shortages. No hotel blocks eating 15% of the budget. Your producers are already here.
@@ -460,7 +464,7 @@ const cities = OPS.map(project);
           </p>
         </div>
         <div class="reason">
-          <span class="idx text-5xl" style="color: var(--magenta);">06</span>
+          <span class="idx text-5xl" style="color: var(--magenta-text);">06</span>
           <h4 class="display-md text-xl mt-4 mb-3">Carbon footprint shrinks</h4>
           <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
             Fewer flights, less freight, more local vendors. Sustainability metrics your client wants to report — earned, not greenwashed.
@@ -497,7 +501,7 @@ const cities = OPS.map(project);
   <footer class="px-6 md:px-10 pt-20 pb-10 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-16">
       <div class="col-span-12 md:col-span-5">
-        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" />
+        <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-20 w-auto mb-6" width="835" height="835" decoding="async" loading="lazy" />
         <p class="text-[14px] max-w-xs leading-relaxed" style="color: var(--cream-dim);">
           The western branch national agencies were missing. Western-based boots on the ground.
         </p>

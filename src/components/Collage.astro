@@ -1,0 +1,65 @@
+---
+// Editorial photo collage for case-study chapters.
+// A 12-column grid whose row height is derived from the container width,
+// so each shape keeps a true 3:2 (landscape) or 3:4 (portrait) ratio.
+// `grid-auto-flow: dense` backfills gaps, so image order in the content
+// file is forgiving. On mobile it collapses to two columns: portraits sit
+// side by side, everything else runs full width.
+interface CollageImage {
+  src: string;
+  alt: string;
+  shape: 'feature' | 'half' | 'landscape' | 'portrait';
+}
+interface Props {
+  images: CollageImage[];
+}
+const { images } = Astro.props;
+---
+
+<div class="collage">
+  <div class="collage-grid">
+    {images.map((img, i) => (
+      <figure class={`collage-tile collage-${img.shape} img-wrap fade-in-up fade-delay-${(i % 3) + 1}`}>
+        <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+      </figure>
+    ))}
+  </div>
+</div>
+
+<style>
+  .collage {
+    container-type: inline-size;
+  }
+  .collage-grid {
+    --g: 10px;
+    display: grid;
+    gap: var(--g);
+    grid-auto-flow: dense;
+    /* Mobile: 2 columns. One row unit = half of a full-width 3:2 tile. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc((100cqw * 2 / 3 - var(--g)) / 2);
+  }
+  .collage-tile {
+    margin: 0;
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .collage-portrait {
+    grid-column: span 1;
+  }
+
+  @media (min-width: 768px) {
+    .collage-grid {
+      --g: 16px;
+      --col: calc((100cqw - 11 * var(--g)) / 12);
+      --w4: calc(4 * var(--col) + 3 * var(--g));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      /* One row unit = half the height of a 4-column 3:2 tile. */
+      grid-auto-rows: calc((var(--w4) * 2 / 3 - var(--g)) / 2);
+    }
+    .collage-landscape { grid-column: span 4; grid-row: span 2; }
+    .collage-portrait  { grid-column: span 4; grid-row: span 4; }
+    .collage-feature   { grid-column: span 8; grid-row: span 4; }
+    .collage-half      { grid-column: span 6; grid-row: span 3; }
+  }
+</style>

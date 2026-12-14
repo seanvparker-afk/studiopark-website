@@ -1,0 +1,63 @@
+---
+// A visible "still needed" marker for copy, photos or numbers.
+// It renders ONLY on the local dev site (npm run dev). The production
+// build leaves it out entirely, so placeholders can never ship live.
+interface Props {
+  kind?: 'copy' | 'image' | 'data';
+  title: string;
+  note?: string;
+  aspect?: string;
+  class?: string;
+}
+const { kind = 'copy', title, note, aspect, class: cls = '' } = Astro.props;
+const show = import.meta.env.DEV;
+const kindLabel = { copy: 'Copy needed', image: 'Photo needed', data: 'Numbers needed' }[kind];
+---
+
+{show && (
+  <div class={`ph ph-${kind} ${cls}`} style={aspect ? `aspect-ratio: ${aspect};` : undefined}>
+    <span class="ph-tag">Placeholder · {kindLabel}</span>
+    <strong class="ph-title">{title}</strong>
+    {note && <span class="ph-note">{note}</span>}
+  </div>
+)}
+
+<style>
+  .ph {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1.5px dashed rgba(213, 68, 32, 0.75);
+    border-radius: 3px;
+    background: rgba(213, 68, 32, 0.07);
+    color: var(--cream);
+    min-width: 0;
+  }
+  .ph-image {
+    align-items: center;
+    text-align: center;
+    background:
+      repeating-linear-gradient(135deg, rgba(213, 68, 32, 0.07) 0 14px, rgba(213, 68, 32, 0.02) 14px 28px);
+  }
+  .ph-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .ph-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .ph-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cream-dim);
+    max-width: 46ch;
+  }
+</style>

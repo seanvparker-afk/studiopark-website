@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: Scream
 client: National Spirits Brand
 locations:
@@ -13,18 +15,18 @@ brief: Edmonton's biggest Halloween party — an immersive, high-energy event wh
 caseNumber: "005"
 order: 5
 thumbShape: tall
-heroImage: https://static.wixstatic.com/media/506540_deec1b2519a14f7faf2383f5079ab892f000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-16.webp
 heroAlt: Scream — Halloween activation, Edmonton
 videoId: "1186594959"
-thumbImage: https://static.wixstatic.com/media/81231b_4d6aec1924194d60bac83b753d944cf3~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-11.webp
 gallery:
-  - src: https://static.wixstatic.com/media/81231b_4d6aec1924194d60bac83b753d944cf3~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-11.webp
     alt: Scream — costume capture
     aspect: 4/5
-  - src: https://static.wixstatic.com/media/81231b_dc9a878908d44b8d95e1fdb2e324357a~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-22.webp
     alt: Scream — crowd moment
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_ef638b00acd141659b7068c5b8530bd0~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-23.webp
     alt: Scream — fog-filled dance floor
     aspect: 16/11
 ---

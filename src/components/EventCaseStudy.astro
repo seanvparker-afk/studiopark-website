@@ -1,0 +1,450 @@
+---
+// Layout for EVENT case studies (category: event) — a "field report".
+// Deliberately different from the commercial layout: a photo leads the page,
+// the story is told as assignment → what we ran on the ground → photos from
+// the floor, and the recap film sits lower down.
+//
+// Anything still missing shows as a dashed orange Placeholder box on the
+// local dev site only (see Placeholder.astro).
+import type { CollectionEntry } from 'astro:content';
+import FilmPlayer from './FilmPlayer.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  vimeoThumbnail: string | null;
+  filmThumbnails: Record<string, string | null>;
+  numbers: { circuit: string; ground: string; floor: string; recap: string };
+}
+const { entry, vimeoThumbnail, filmThumbnails, numbers } = Astro.props;
+const data = entry.data;
+const dev = import.meta.env.DEV;
+
+const roles = data.roles ?? data.services.map((s) => ({ title: s, body: '' }));
+const gallery = data.gallery;
+const [lead, ...rest] = gallery;
+const missingPhotos = Math.max(0, 6 - gallery.length);
+
+// 'video' hero: the videoId film plays at the top as the title video.
+const heroStill = data.videoPoster === 'hero' ? data.heroImage : (vimeoThumbnail ?? data.heroImage);
+const videoHero = data.heroStyle === 'video' && !!data.videoId && !!heroStill;
+const events = data.events ?? [];
+const hasRoleCopy = roles.some((r) => r.body);
+
+// Films lower on the page: the recap (unless it is already the title video),
+// plus any extra films listed under chapters.
+const films = [
+  ...(data.videoId && !videoHero
+    ? [{ id: data.videoId, title: `${data.title} recap`, poster: vimeoThumbnail ?? data.thumbImage ?? data.heroImage }]
+    : []),
+  ...(data.chapters ?? []).flatMap((c) =>
+    c.videos.map((v) => ({ id: v.id, title: v.title, poster: filmThumbnails[v.id] ?? v.poster ?? data.heroImage }))
+  ),
+];
+
+const aspectClass = (a: string): string => {
+  switch (a) {
+    case '4/5': return 'aspect-[4/5]';
+    case '16/11': return 'aspect-[16/11]';
+    case '1/1': return 'aspect-square';
+    case '3/4': return 'aspect-[3/4]';
+    case '16/9': return 'aspect-video';
+    default: return 'aspect-[4/5]';
+  }
+};
+---
+
+<!-- ===================== HERO ===================== -->
+{videoHero ? (
+  <!-- Title video: click to play. Uses the page's shared video-hero script. -->
+  <section class="relative pt-24 md:pt-0">
+    <div
+      class="video-hero relative aspect-[4/5] md:aspect-[21/9] overflow-hidden"
+      data-video-id={data.videoId}
+      data-video-title={`${data.title} — title video`}
+    >
+      <div class="video-hero-still absolute inset-0">
+        <img src={heroStill} alt={data.heroAlt} class="absolute inset-0 w-full h-full object-cover" style={`filter: saturate(0.95) contrast(1.02); object-position: ${data.heroPosition};`} decoding="async" />
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,17,16,0.62) 0%, rgba(19,17,16,0.12) 30%, rgba(19,17,16,0.3) 55%, rgba(19,17,16,0.9) 100%);"></div>
+
+        <div class="absolute top-10 md:top-40 left-6 md:left-10 right-6 md:right-10 flex items-start justify-between gap-6 pointer-events-none">
+          <a href="/work" class="label nav-link pointer-events-auto rise" style="color: var(--cream); animation-delay: 0.2s;">← Back to work</a>
+          <div class="text-right rise" style="animation-delay: 0.3s;">
+            <div class="label mb-2" style="color: var(--accent-text);">Event activations</div>
+            <div class="label" style="color: var(--cream);">Case / {data.caseNumber}</div>
+          </div>
+        </div>
+
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none ev-play-wrap">
+          <div class="relative flex items-center justify-center">
+            <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.3); width: 130px; height: 130px;"></span>
+            <button
+              type="button"
+              class="video-hero-play relative w-20 h-20 md:w-32 md:h-32 rounded-full flex items-center justify-center pointer-events-auto"
+              style="background: var(--accent); box-shadow: 0 20px 60px rgba(213,68,32,0.35);"
+              aria-label={`Play ${data.title} title video`}
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 md:bottom-14 left-6 md:left-10 right-6 md:right-10 pointer-events-none">
+          <div class="label mb-3 md:mb-4 rise" style="color: var(--cream); animation-delay: 0.35s;">
+            {data.partner ? `With ${data.partner} — ` : ''}{data.locations.join(' · ')} — {data.year}
+          </div>
+          <h1 class="display text-[13vw] md:text-[8.6vw] rise" style="animation-delay: 0.45s;">
+            {data.title}<span class="dot-accent">.</span>
+          </h1>
+          {data.subEvents && (
+            <div class="mt-4 md:mt-6 flex flex-wrap gap-x-4 gap-y-2 rise" style="animation-delay: 0.6s;">
+              {data.subEvents.map((e, i) => (
+                <>
+                  {i > 0 && <span class="mono text-sm" style="color: var(--accent-text);">/</span>}
+                  <span class="display-md text-base md:text-xl" style="color: var(--cream);">{e}</span>
+                </>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="ev-hero relative overflow-hidden">
+    <img src={data.heroImage} alt={data.heroAlt} class="ev-hero-img" style={`object-position: ${data.heroPosition};`} decoding="async" />
+    <div class="ev-hero-scrim"></div>
+
+    <div class="ev-hero-inner px-6 md:px-10">
+      <div class="flex items-start justify-between gap-6">
+        <a href="/work" class="label nav-link rise" style="color: var(--cream); animation-delay: 0.2s;">← Back to work</a>
+        <div class="text-right rise" style="animation-delay: 0.3s;">
+          <div class="label mb-2" style="color: var(--accent-text);">Event activation</div>
+          <div class="label" style="color: var(--cream);">Case / {data.caseNumber}</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label mb-4 rise" style="color: var(--cream); animation-delay: 0.35s;">
+          Field report — {data.locations.join(' · ')} — {data.year}
+        </div>
+        <h1 class="display text-[15vw] md:text-[10vw] rise" style="animation-delay: 0.45s;">
+          {data.title}<span class="dot-accent">.</span>
+        </h1>
+        {data.subEvents && (
+          <div class="mt-4 md:mt-6 flex flex-wrap gap-x-4 gap-y-2 rise" style="animation-delay: 0.6s;">
+            {data.subEvents.map((e, i) => (
+              <>
+                {i > 0 && <span class="mono text-sm" style="color: var(--accent-text);">/</span>}
+                <span class="display-md text-base md:text-xl" style="color: var(--cream);">{e}</span>
+              </>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+{dev && !videoHero && (
+  <div class="px-6 md:px-10 pt-5">
+    <Placeholder kind="image" title="Hero photo" note="This is currently a frame from the old recap video. Replace with one strong, high-res photo from the event (landscape, at least 2400px wide)." />
+  </div>
+)}
+
+<!-- ===================== FACT SHEET ===================== -->
+<section class="px-6 md:px-10 pt-10 md:pt-14">
+  <dl class={`ev-facts ${data.partner ? 'ev-facts-5' : ''}`}>
+    <div class="ev-fact">
+      <dt class="label">Client</dt>
+      <dd class="display-md text-lg md:text-xl">{data.client}</dd>
+    </div>
+    {data.partner && (
+      <div class="ev-fact">
+        <dt class="label">Agency partner</dt>
+        <dd class="display-md text-lg md:text-xl">{data.partner}</dd>
+      </div>
+    )}
+    <div class="ev-fact">
+      <dt class="label">Where</dt>
+      <dd class="display-md text-lg md:text-xl">{data.locations.join(', ')}</dd>
+    </div>
+    <div class="ev-fact">
+      <dt class="label">When</dt>
+      <dd class="display-md text-lg md:text-xl">{data.year}</dd>
+    </div>
+    <div class="ev-fact">
+      <dt class="label">Our role</dt>
+      <dd class="display-md text-lg md:text-xl">{data.services.join(' / ')}</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ===================== THE ASSIGNMENT ===================== -->
+<section class="px-6 md:px-10 py-20 md:py-28">
+  <div class="label mb-6">§ 01 — The Assignment</div>
+  <p class="display-md text-3xl md:text-5xl max-w-5xl fade-in-up" style="line-height: 1.12;">{data.brief}</p>
+
+  <div class="grid grid-cols-12 gap-6 md:gap-10 mt-12 md:mt-16">
+    <div class="col-span-12 md:col-span-4">
+      <p class="ev-tagline text-lg md:text-xl fade-in-up">{data.tagline}</p>
+    </div>
+    <div class="col-span-12 md:col-span-7 md:col-start-6">
+      <div class="ev-prose text-[15px] md:text-base leading-relaxed" style="color: var(--cream-dim);">
+        <slot />
+      </div>
+      {dev && !hasRoleCopy && (
+        <Placeholder
+          class="mt-8"
+          title="Tighten the story"
+          note="Two or three sentences on the brief: what the client needed, the audience, and what a good result looked like."
+        />
+      )}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE CIRCUIT — events covered ===================== -->
+{events.length > 0 && (
+  <section class="px-6 md:px-10 pb-20 md:pb-28">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-8 md:mb-12">
+      <div>
+        <div class="label mb-3">§ {numbers.circuit} — Where We've Activated</div>
+        <h2 class="display-md text-4xl md:text-6xl fade-in-up">The circuit.</h2>
+      </div>
+      <div class="label" style="color: var(--cream);">The 2026 run. Not our festivals, definitely our activations.</div>
+    </div>
+    <ol class="ev-circuit">
+      {events.map((ev, i) => (
+        <li class="ev-stop">
+          <span class="ev-stop-no mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ev-stop-name display-md">{ev.name}</span>
+          {ev.where && <span class="ev-stop-where label">{ev.where}</span>}
+          {ev.note && <span class="ev-stop-note">{ev.note}</span>}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<!-- ===================== ON THE GROUND — what we ran ===================== -->
+<section class="px-6 md:px-10 py-20 md:py-28 border-y" style="border-color: var(--line); background: var(--bg-lift);">
+  <div class="grid grid-cols-12 gap-6 mb-12 md:mb-16">
+    <div class="col-span-12 md:col-span-4">
+      <div class="label mb-4">§ {numbers.ground} — On the Ground</div>
+    </div>
+    <div class="col-span-12 md:col-span-8">
+      <h2 class="display-md text-4xl md:text-6xl fade-in-up">What we ran.</h2>
+    </div>
+  </div>
+
+  <div class={`grid grid-cols-1 ${roles.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'} gap-x-8 gap-y-10`}>
+    {roles.map((role, i) => (
+      <div class={`ev-role fade-in-up fade-delay-${(i % 3) + 1}`}>
+        <span class="idx text-4xl" style={i % 2 === 1 ? 'color: var(--magenta-text);' : undefined}>{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="display-md text-2xl mt-4 mb-3">{role.title}</h3>
+        {role.body ? (
+          <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">{role.body}</p>
+        ) : (
+          <Placeholder title={`What we did: ${role.title}`} note="One or two lines. Crew size, hours, what they handled on site." />
+        )}
+      </div>
+    ))}
+  </div>
+
+  {data.stats && data.stats.length > 0 ? (
+    <div class="ev-stats mt-16 md:mt-20">
+      {data.stats.map((stat) => (
+        <div class="ev-stat">
+          <div class="big-stat text-5xl md:text-7xl" style="color: var(--cream);">{stat.value}</div>
+          {stat.label && <div class="label mt-3">{stat.label}</div>}
+        </div>
+      ))}
+      {dev && data.stats.length < 3 && (
+        <Placeholder kind="data" title="Add another real number" note="Staff on site, days, guests, samples, content delivered." />
+      )}
+    </div>
+  ) : (
+    dev && (
+      <Placeholder class="mt-16 md:mt-20" kind="data" title="By the numbers" note="Two or three real figures: staff on site, days, guests reached, samples, pieces of content delivered. Leave empty and this row stays hidden." />
+    )
+  )}
+</section>
+
+<!-- ===================== FROM THE FLOOR — photos ===================== -->
+{(gallery.length > 0 || dev) && (
+  <section class="px-6 md:px-10 py-20 md:py-28">
+    <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
+      <div>
+        <div class="label mb-3">§ {numbers.floor} — From the Floor</div>
+        <h2 class="display-md text-4xl md:text-6xl fade-in-up">On site.</h2>
+      </div>
+      {gallery.length > 0 && (
+        <div class="mono text-xs" style="color: var(--cream-dim);">
+          {gallery.length.toString().padStart(2, '0')} frames
+        </div>
+      )}
+    </div>
+
+    {lead ? (
+      <figure class="img-wrap aspect-[4/5] md:aspect-[21/9] mb-4 md:mb-5 fade-in-up">
+        <img src={lead.src} alt={lead.alt} loading="lazy" style={`object-position: ${lead.position};`} decoding="async" />
+      </figure>
+    ) : (
+      <Placeholder class="mb-4 md:mb-5" kind="image" aspect="21 / 9" title="Lead photo" note="The single best wide shot from the event: the crowd, the build, or the brand in the middle of it." />
+    )}
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+      {rest.map((img, i) => (
+        <figure class={`img-wrap ${aspectClass(img.aspect)} fade-in-up fade-delay-${(i % 3) + 1}`}>
+          <img src={img.src} alt={img.alt} loading="lazy" style={`object-position: ${img.position};`} decoding="async" />
+        </figure>
+      ))}
+      {dev &&
+        Array.from({ length: Math.min(missingPhotos, lead ? missingPhotos : 5) }).map((_, i) => (
+          <Placeholder
+            kind="image"
+            aspect="4 / 5"
+            title={['Staff in action', 'Guest moment', 'Brand detail', 'The crowd', 'Behind the scenes'][i % 5]}
+            note="Portrait photo"
+          />
+        ))}
+    </div>
+  </section>
+)}
+
+<!-- ===================== THE RECAP — film, lower down ===================== -->
+{films.length > 0 && (
+  <section class="px-6 md:px-10 py-20 md:py-28 border-t" style="border-color: var(--line);">
+    <div class="grid grid-cols-12 gap-6 mb-10 md:mb-14 items-end">
+      <div class="col-span-12 md:col-span-7">
+        <div class="label mb-3">§ {numbers.recap} — The Recap</div>
+        <h2 class="display-md text-4xl md:text-6xl fade-in-up">{videoHero ? 'More from the circuit.' : 'Watch it back.'}</h2>
+      </div>
+      <div class="col-span-12 md:col-span-4 md:col-start-9">
+        <p class="text-sm md:text-base" style="color: var(--cream-dim);">
+          Shot and edited by the Studio Park content team on site.
+        </p>
+      </div>
+    </div>
+    <div class={`grid grid-cols-1 ${films.length > 4 ? 'md:grid-cols-3' : films.length > 1 ? 'md:grid-cols-2' : ''} gap-x-4 gap-y-8`}>
+      {films.map((f) => (
+        <FilmPlayer id={f.id} title={f.title} orientation="horizontal" poster={f.poster} />
+      ))}
+    </div>
+  </section>
+)}
+
+<!-- ===================== QUOTE ===================== -->
+{data.quote ? (
+  <section class="px-6 md:px-10 py-20 md:py-28 border-t" style="border-color: var(--line); background: var(--bg-lift);">
+    <blockquote class="max-w-4xl">
+      <p class="pullquote text-2xl md:text-4xl fade-in-up">“{data.quote.text}”</p>
+      <footer class="label mt-6">{data.quote.attribution}</footer>
+    </blockquote>
+  </section>
+) : null}
+
+<style>
+  .ev-hero {
+    min-height: 82vh;
+    display: flex;
+  }
+  @media (min-width: 768px) {
+    .ev-hero { min-height: 94vh; }
+  }
+  .ev-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.95) contrast(1.02) brightness(0.82);
+  }
+  .ev-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19,17,16,0.72) 0%, rgba(19,17,16,0.12) 34%, rgba(19,17,16,0.18) 55%, rgba(19,17,16,0.92) 100%);
+  }
+  .ev-hero-inner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .ev-hero-inner { padding-top: 10.5rem; padding-bottom: 4rem; }
+  }
+
+  .ev-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .ev-facts { grid-template-columns: 1.2fr 1fr 0.6fr 1.6fr; }
+    .ev-facts-5 { grid-template-columns: 1fr 0.8fr 1.1fr 0.9fr 1.9fr; }
+  }
+  /* Phone: lift the play button clear of the title, and let the last fact run full width */
+  .ev-play-wrap { padding-bottom: 52%; }
+  .ev-facts-5 .ev-fact:last-child { grid-column: span 2; }
+  @media (min-width: 768px) {
+    .ev-play-wrap { padding-bottom: 0; }
+    .ev-facts-5 .ev-fact:last-child { grid-column: auto; }
+  }
+  .ev-fact {
+    padding: 22px 22px 26px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .ev-fact dt { margin-bottom: 10px; }
+
+  .ev-tagline {
+    font-family: var(--font-display);
+    line-height: 1.3;
+    padding-left: 18px;
+    border-left: 2px solid var(--accent);
+    color: var(--cream);
+  }
+  .ev-prose :global(p) { margin-bottom: 1.25rem; }
+  .ev-prose :global(p:last-child) { margin-bottom: 0; }
+
+  /* Compact list of every activation: 1 column on phones, up to 3 on desktop */
+  .ev-circuit {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr; column-gap: 40px;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 640px) { .ev-circuit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .ev-circuit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ev-stop {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    padding: 13px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ev-stop-no { font-size: 11px; color: var(--accent-text); width: 1.6rem; flex: 0 0 auto; }
+  .ev-stop-name { font-size: 17px; line-height: 1.25; flex: 1 1 auto; min-width: 0; }
+  .ev-stop-where { flex: 0 0 auto; margin-left: auto; color: var(--cream-dim); }
+  .ev-stop-note { flex: 1 0 100%; padding-left: calc(1.6rem + 12px); font-size: 13px; color: var(--cream-dim); }
+  @media (min-width: 768px) { .ev-stop-name { font-size: 19px; } }
+
+  .ev-role {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .ev-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .ev-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

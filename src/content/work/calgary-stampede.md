@@ -1,4 +1,6 @@
 ---
+# Hidden: combined into festival-circuit.md. Set draft to false to bring this page back.
+draft: true
 title: Calgary Stampede
 client: National and Regional Brands
 locations:
@@ -17,17 +19,17 @@ brief: Every July, Calgary becomes the epicenter of energy, music, and celebrati
 caseNumber: "001"
 order: 1
 thumbShape: wide
-heroImage: https://static.wixstatic.com/media/506540_07fdb13b225d44c88099f7bfc07deee1f000.jpg/v1/fit/w_1920,h_1080,q_90,enc_avif,quality_auto/file.jpg
+heroImage: /work/events/event-05.webp
 heroAlt: Calgary Stampede activation — Nashville North
-thumbImage: https://static.wixstatic.com/media/506540_534ae00c1b6648c89122601963445564~mv2.jpg/v1/fit/w_1200,h_800,q_90,enc_avif,quality_auto/file.jpg
+thumbImage: /work/events/event-06.webp
 gallery:
-  - src: https://static.wixstatic.com/media/506540_534ae00c1b6648c89122601963445564~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-06.webp
     alt: Cowboys Tent — festival capture
     aspect: 16/11
-  - src: https://static.wixstatic.com/media/81231b_b60c285db05f4ee697d705a09849d015~mv2.jpg/v1/fit/w_1200,h_1500,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-07.webp
     alt: Cowboys Music Festival crowd moment
     aspect: 4/5
-  - src: https://static.wixstatic.com/media/81231b_6f18e1a04c3a441a850f44fc6df3c8b4~mv2.jpg/v1/fit/w_1600,h_1067,q_90,enc_avif,quality_auto/file.jpg
+  - src: /work/events/event-08.webp
     alt: Badlands — Stampede grounds
     aspect: 16/11
 stats:
@@ -36,6 +38,13 @@ stats:
   - value: "3 venues"
     label: Concurrent activations
 videoId: "1186594870"
+chapters:
+  - title: The reel.
+    body: Selected moments from the Stampede grounds — captured, staffed and produced by Studio Park.
+    videos:
+      - id: "1186594762"
+        title: Calgary Stampede reel
+        poster: /work/events/event-05.webp
 ---
 
 Every July, Nashville North and Cowboys Music Festival become two of the Stampede's busiest entertainment hubs — and national and regional brands activate inside them to reach the crowds. Studio Park supported those brand activations with staffing across multiple concurrent venues: event ambassadors, crowd flow management, and on-site photo/video coverage captured in real time.
