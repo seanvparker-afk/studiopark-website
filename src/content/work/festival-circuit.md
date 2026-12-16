@@ -3,8 +3,7 @@ title: The Festival Circuit
 client: National Brands
 partner: SDI
 locations:
-  - BC
-  - Alberta
+  - The West
   - Ontario
 year: "2022–Present"
 services:
@@ -83,7 +82,7 @@ stats:
   - value: "2022"
     label: Activating together since
   - value: "3"
-    label: Provinces · BC, Alberta, Ontario
+    label: Provinces, West to Ontario
   - value: "3"
     label: Stampede tents running at once
 gallery:

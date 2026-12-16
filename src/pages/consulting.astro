@@ -79,14 +79,13 @@ type CityDef = {
   cardDy: number;
 };
 
-// Calgary HQ: SE label with extra clearance to clear the always-on pulse ring.
 const CALGARY: CityDef = {
-  id: 'calgary', name: 'Calgary', region: 'AB · HQ',
+  id: 'calgary', name: 'Calgary', region: 'AB',
   lat: 51.0447, lon: -114.0719,
-  coverage: 'Full local roster',
-  fontSize: 20, dotR: 9, hitR: 22, pulseR: 22,
-  labelDx: 22, nameDy: 27, regionDy: 45, labelAnchor: 'start',
-  cardDx: 0, cardDy: 0,
+  coverage: 'Full roster',
+  fontSize: 16, dotR: 5, hitR: 24, pulseR: 22,
+  labelDx: 10, nameDy: 19, regionDy: 35, labelAnchor: 'start',
+  cardDx: 15, cardDy: 22,
 };
 
 const OPS: CityDef[] = [
@@ -139,8 +138,7 @@ function project(c: CityDef) {
   return { ...c, x, y };
 }
 
-const calgary = project(CALGARY);
-const cities = OPS.map(project);
+const cities = [CALGARY, ...OPS].map(project);
 ---
 
 <BaseLayout
@@ -161,7 +159,7 @@ const cities = OPS.map(project);
       <li><a href="/contact" class="nav-link">Let's Chat</a></li>
     </ul>
     <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      YYC
+      The West
     </div>
   </nav>
 
@@ -176,7 +174,7 @@ const cities = OPS.map(project);
         <div class="label" style="color: var(--cream);">Local producers, before the trucks roll</div>
       </div>
       <div class="text-right rise" style="animation-delay: 0.2s;">
-        <div class="label" style="color: var(--cream);">AB · BC · SK · MB · YT · NT</div>
+        <div class="label" style="color: var(--cream);">BC · AB · SK · MB · YT · NT</div>
       </div>
     </div>
 
@@ -204,8 +202,7 @@ const cities = OPS.map(project);
         <h2 class="display-md text-3xl md:text-5xl fade-in-up">Four provinces.<br/>Eight home-base cities.</h2>
       </div>
       <div class="mono text-xs flex items-center gap-3" style="color: var(--cream-dim);">
-        <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span> <span>HQ</span>
-        <span class="w-2 h-2 rounded-full ml-2" style="background: var(--cream);"></span> <span>Active roster</span>
+        <span class="w-2 h-2 rounded-full" style="background: var(--cream);"></span> <span>Active roster</span>
       </div>
     </div>
 
@@ -253,23 +250,9 @@ const cities = OPS.map(project);
           </text>
         ))}
 
-        <!-- ===== Base decorative network (always visible, dashed) ===== -->
-        <g stroke="#D54420" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" fill="none">
-          {cities.map((c) => <line x1={calgary.x} y1={calgary.y} x2={c.x} y2={c.y} />)}
-        </g>
-
-        <!-- ===== Calgary (HQ — always pulsing, no hover) ===== -->
-        <g>
-          <circle cx={calgary.x} cy={calgary.y} r={calgary.pulseR} fill="#D54420" opacity="0.2" class="city-pulse"/>
-          <circle cx={calgary.x} cy={calgary.y} r={calgary.dotR} fill="#D54420"/>
-          <text x={calgary.x + calgary.labelDx} y={calgary.y + calgary.nameDy} text-anchor={calgary.labelAnchor} font-family="Bricolage Grotesque, sans-serif" font-size={calgary.fontSize} font-weight="700" fill="#F2EDE3">{calgary.name}</text>
-          <text x={calgary.x + calgary.labelDx} y={calgary.y + calgary.regionDy} text-anchor={calgary.labelAnchor} font-family="Geist Mono, monospace" font-size="10" fill="#D54420" letter-spacing="1.5">{calgary.region}</text>
-        </g>
-
         <!-- ===== Interactive city nodes ===== -->
         {cities.map((c) => (
           <g class="city-node">
-            <line class="route-trace" x1={calgary.x} y1={calgary.y} x2={c.x} y2={c.y}/>
             <circle class="pulse-hover" cx={c.x} cy={c.y} r={c.pulseR}/>
             <circle class="city-dot" cx={c.x} cy={c.y} r={c.dotR} fill="#F2EDE3"/>
             <text x={c.x + c.labelDx} y={c.y + c.nameDy} text-anchor={c.labelAnchor} font-family="Bricolage Grotesque, sans-serif" font-size={c.fontSize} font-weight="600" fill="#F2EDE3">{c.name}</text>
@@ -286,7 +269,7 @@ const cities = OPS.map(project);
     </div>
 
     <p class="mt-6 text-[14px]" style="color: var(--cream-dim);">
-      Hub in Calgary. Local contacts, venue relationships, and bylaw familiarity in every listed city. Project-basis coverage extends north into Yukon and NWT.
+      Rooted in the West. Local contacts, venue relationships, and bylaw familiarity in every listed city. Project-basis coverage extends north into Yukon and NWT.
     </p>
   </section>
 
@@ -429,7 +412,7 @@ const cities = OPS.map(project);
           <span class="idx text-5xl">01</span>
           <h4 class="display-md text-xl mt-4 mb-3">Bylaws aren't universal</h4>
           <p class="text-[14px] leading-relaxed" style="color: var(--cream-dim);">
-            What flies in Toronto gets denied in Calgary. Sampling rules, alcohol permits, outdoor signage, sound ordinances — every municipality writes its own book. We read them for breakfast.
+            What flies in Toronto gets denied out West. Sampling rules, alcohol permits, outdoor signage, sound ordinances — every municipality writes its own book. We read them for breakfast.
           </p>
         </div>
         <div class="reason">
@@ -534,7 +517,7 @@ const cities = OPS.map(project);
       <div>© 2026 Studio Park Inc. All rights reserved.</div>
       <div class="flex items-center gap-5 flex-wrap">
         <span>51.0447° N · 114.0719° W</span>
-        <span>Calgary, Alberta</span>
+        <span>The West</span>
       </div>
     </div>
   </footer>
