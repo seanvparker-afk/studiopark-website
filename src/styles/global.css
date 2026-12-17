@@ -208,11 +208,12 @@ body::after {
 }
 
 @keyframes widen {
-  from { width: 0; }
-  to   { width: 100%; }
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
 
 .widen {
+  transform-origin: left center;
   animation: widen 1.6s cubic-bezier(0.7, 0, 0.3, 1) both;
 }
 
@@ -364,7 +365,7 @@ body::after {
    ============================================================ */
 
 .nav-link.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .nav-link.active::after {
@@ -889,4 +890,68 @@ p, li, figcaption { text-wrap: pretty; }
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* ============================================================
+   Polish pass, 2026-12-17
+   ============================================================ */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Capability cards: the photo and the title are links too */
+.card-title {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.card-title:hover,
+.card-title:focus-visible {
+  color: var(--accent-text);
+}
+
+/* Buttons keep their label on one line; tighter on the smallest phones */
+.btn {
+  white-space: nowrap;
+}
+@media (max-width: 379.98px) {
+  .btn {
+    padding-left: 1.1rem !important;
+    padding-right: 1.1rem !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+/* The scrolling strip pauses when you hover or tab into it */
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* Wide screens: hold content to a centred 1520px column.
+   Backgrounds and full-bleed photos still run edge to edge.
+   Headline sizes that scale with the window stop growing here too,
+   so line breaks stay as designed. */
+@media (min-width: 1680px) {
+  .md\:px-10 {
+    padding-left: max(2.5rem, calc((100% - 1520px) / 2));
+    padding-right: max(2.5rem, calc((100% - 1520px) / 2));
+  }
+  .md\:left-10 { left: max(2.5rem, calc((100% - 1520px) / 2)); }
+  .md\:right-10 { right: max(2.5rem, calc((100% - 1520px) / 2)); }
+  .md\:text-\[10vw\] { font-size: 160px; }
+  .md\:text-\[11\.5vw\] { font-size: 184px; }
+  .md\:text-\[11vw\] { font-size: 176px; }
+  .md\:text-\[12vw\] { font-size: 192px; }
+  .md\:text-\[14vw\] { font-size: 224px; }
+  .md\:text-\[8\.6vw\] { font-size: 137.6px; }
+  .md\:text-\[9\.6vw\] { font-size: 153.6px; }
+  .md\:text-\[9vw\] { font-size: 144px; }
+  .md\:text-\[clamp\(120px\,20vw\,320px\)\] { font-size: 320px; }
+  .md\:text-\[clamp\(64px\,9vw\,230px\)\] { font-size: 144px; }
+  .md\:text-\[clamp\(80px\,14vw\,240px\)\] { font-size: 224px; }
+  .email-cta { font-size: 141px !important; }
+  .yes-answer { font-size: 106px !important; }
 }

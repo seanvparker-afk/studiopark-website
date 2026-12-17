@@ -56,7 +56,7 @@ const aspectClass = (a: string): string => {
 
 <!-- ===================== HERO ===================== -->
 {videoHero ? (
-  <!-- Title video: click to play. Uses the page's shared video-hero script. -->
+  <!-- Title video: click to play. Uses the page’s shared video-hero script. -->
   <section class="relative pt-24 md:pt-0">
     <div
       class="video-hero relative aspect-[4/5] md:aspect-[21/9] overflow-hidden"
@@ -84,7 +84,7 @@ const aspectClass = (a: string): string => {
               style="background: var(--accent); box-shadow: 0 20px 60px rgba(213,68,32,0.35);"
               aria-label={`Play ${data.title} title video`}
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;"><path d="M8 5v14l11-7z"/></svg>
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;"><path d="M8 5v14l11-7z"/></svg>
             </button>
           </div>
         </div>
@@ -347,7 +347,7 @@ const aspectClass = (a: string): string => {
 
 <style>
   .ev-hero {
-    min-height: 82vh;
+    min-height: 82vh; min-height: 82svh;
     display: flex;
   }
   @media (min-width: 768px) {
