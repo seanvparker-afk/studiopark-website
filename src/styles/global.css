@@ -683,8 +683,8 @@ body::after {
 }
 
 .chk-pill.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
   color: var(--cream);
 }
 

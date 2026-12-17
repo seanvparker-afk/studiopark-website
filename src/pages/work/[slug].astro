@@ -285,7 +285,7 @@ const aspectClass = (a: string): string => {
   <section class={`px-6 md:px-10 pt-20 md:pt-32 ${hasChapters ? 'pb-14 md:pb-20' : 'pb-20 md:pb-32'}`}>
     <div class="grid grid-cols-12 gap-6 md:gap-10">
       <div class="col-span-12 md:col-span-4">
-        <div class="label mb-5">§ 01 — The Brief</div>
+        <div class="label mb-5">The brief</div>
         <p class="pullquote text-2xl md:text-3xl fade-in-up">{data.tagline}</p>
       </div>
       <div class="col-span-12 md:col-span-7 md:col-start-6">
@@ -322,7 +322,7 @@ const aspectClass = (a: string): string => {
       {chapters.length > 1 ? (
         <div class="flex items-end justify-between mb-14 md:mb-20 flex-wrap gap-4">
           <div>
-            <div class="label mb-3">§ {chaptersNo} — The Work</div>
+            <div class="label mb-3">The work</div>
             <h2 class="display-md text-3xl md:text-5xl fade-in-up">How it came together.</h2>
           </div>
           <div class="mono text-xs" style="color: var(--cream-dim);">
@@ -330,7 +330,7 @@ const aspectClass = (a: string): string => {
           </div>
         </div>
       ) : (
-        <div class="label mb-5">§ {chaptersNo} — The Work</div>
+        <div class="label mb-5">The work</div>
       )}
 
       <div class="space-y-24 md:space-y-36">
@@ -390,7 +390,6 @@ const aspectClass = (a: string): string => {
     <section class="px-6 md:px-10 py-20 md:py-32">
       <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
         <div>
-          <div class="label mb-3">§ {galleryNo} — On Site</div>
           <h2 class="display-md text-3xl md:text-5xl fade-in-up">Selected frames.</h2>
         </div>
         <div class="mono text-xs" style="color: var(--cream-dim);">
@@ -412,7 +411,6 @@ const aspectClass = (a: string): string => {
     <section class="px-6 md:px-10 py-16 md:py-24 border-t" style="border-color: var(--line); background: var(--bg-lift);">
       <div class="grid grid-cols-12 gap-6 md:gap-10">
         <div class="col-span-12 md:col-span-4">
-          <div class="label mb-3">§ {deliveredNo} — Delivered</div>
           <h2 class="display-md text-3xl md:text-5xl fade-in-up">What we handed over.</h2>
         </div>
         <div class="col-span-12 md:col-span-7 md:col-start-6">
@@ -449,7 +447,7 @@ const aspectClass = (a: string): string => {
     <section class="px-6 md:px-10 py-20 md:py-28 border-t" style="border-color: var(--line);">
       <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
         <div>
-          <div class="label mb-3">§ {relatedNo} — Related Work</div>
+          <div class="label mb-3">Related work</div>
           <h2 class="display-md text-3xl md:text-5xl fade-in-up">More from the road.</h2>
         </div>
         <a href="/work" class="label nav-link">All work →</a>

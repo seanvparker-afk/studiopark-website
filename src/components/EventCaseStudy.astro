@@ -182,7 +182,7 @@ const aspectClass = (a: string): string => {
 
 <!-- ===================== THE ASSIGNMENT ===================== -->
 <section class="px-6 md:px-10 py-20 md:py-28">
-  <div class="label mb-6">§ 01 — The Assignment</div>
+  <div class="label mb-6">The assignment</div>
   <p class="display-md text-3xl md:text-5xl max-w-5xl fade-in-up" style="line-height: 1.12;">{data.brief}</p>
 
   <div class="grid grid-cols-12 gap-6 md:gap-10 mt-12 md:mt-16">
@@ -209,7 +209,7 @@ const aspectClass = (a: string): string => {
   <section class="px-6 md:px-10 pb-20 md:pb-28">
     <div class="flex items-end justify-between flex-wrap gap-4 mb-8 md:mb-12">
       <div>
-        <div class="label mb-3">§ {numbers.circuit} — Where We've Activated</div>
+        <div class="label mb-3">Where we’ve activated</div>
         <h2 class="display-md text-4xl md:text-6xl fade-in-up">The circuit.</h2>
       </div>
       <div class="label" style="color: var(--cream);">The 2026 run. Not our festivals, definitely our activations.</div>
@@ -230,10 +230,7 @@ const aspectClass = (a: string): string => {
 <!-- ===================== ON THE GROUND — what we ran ===================== -->
 <section class="px-6 md:px-10 py-20 md:py-28 border-y" style="border-color: var(--line); background: var(--bg-lift);">
   <div class="grid grid-cols-12 gap-6 mb-12 md:mb-16">
-    <div class="col-span-12 md:col-span-4">
-      <div class="label mb-4">§ {numbers.ground} — On the Ground</div>
-    </div>
-    <div class="col-span-12 md:col-span-8">
+    <div class="col-span-12 md:col-span-8 md:col-start-5">
       <h2 class="display-md text-4xl md:text-6xl fade-in-up">What we ran.</h2>
     </div>
   </div>
@@ -276,7 +273,6 @@ const aspectClass = (a: string): string => {
   <section class="px-6 md:px-10 py-20 md:py-28">
     <div class="flex items-end justify-between mb-10 md:mb-14 flex-wrap gap-4">
       <div>
-        <div class="label mb-3">§ {numbers.floor} — From the Floor</div>
         <h2 class="display-md text-4xl md:text-6xl fade-in-up">On site.</h2>
       </div>
       {gallery.length > 0 && (
@@ -318,7 +314,6 @@ const aspectClass = (a: string): string => {
   <section class="px-6 md:px-10 py-20 md:py-28 border-t" style="border-color: var(--line);">
     <div class="grid grid-cols-12 gap-6 mb-10 md:mb-14 items-end">
       <div class="col-span-12 md:col-span-7">
-        <div class="label mb-3">§ {numbers.recap} — The Recap</div>
         <h2 class="display-md text-4xl md:text-6xl fade-in-up">{videoHero ? 'More from the circuit.' : 'Watch it back.'}</h2>
       </div>
       <div class="col-span-12 md:col-span-4 md:col-start-9">

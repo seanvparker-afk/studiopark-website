@@ -109,7 +109,7 @@ const layoutFor = (i: number, n: number): Layout => {
       {g > 0 && <div class="h-px mb-10 md:mb-14" style="background: var(--line);"></div>}
       <div class="grid grid-cols-12 gap-6 mb-10 md:mb-14 items-end">
         <div class="col-span-12 md:col-span-7">
-          <div class="label mb-4">§ {String(g + 2).padStart(2, '0')} — {group.items.length.toString().padStart(2, '0')} {group.items.length === 1 ? 'Project' : 'Projects'}</div>
+          <div class="label mb-4">{group.items.length.toString().padStart(2, '0')} {group.items.length === 1 ? 'Project' : 'Projects'}</div>
           <h2 class="display text-4xl md:text-6xl fade-in-up">{group.title.slice(0, -1)}<span class="dot-accent">.</span></h2>
         </div>
         <div class="col-span-12 md:col-span-4 md:col-start-9">

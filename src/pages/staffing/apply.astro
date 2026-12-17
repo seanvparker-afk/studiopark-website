@@ -32,7 +32,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="max-w-3xl mx-auto">
       <div class="flex items-start justify-between mb-10 md:mb-14">
         <div class="rise" style="animation-delay: 0.1s;">
-          <div class="label mb-2">(03) — Apply / Talent Roster</div>
           <a href="/staffing" class="label nav-link" style="color: var(--cream-dim);">← Back to Staffing</a>
         </div>
         <div class="text-right rise" style="animation-delay: 0.2s;">
@@ -54,7 +53,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- WHAT WE LOOK FOR -->
   <section class="px-6 pb-16 md:pb-24">
     <div class="max-w-3xl mx-auto">
-      <div class="label mb-10 md:mb-12">§ 02 — What We Look For</div>
+      <div class="label mb-10 md:mb-12">What we look for</div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
         <div class="fade-in-up fade-delay-1">
@@ -92,7 +91,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- APPLICATION FORM -->
   <section class="px-6 pb-24 md:pb-32 border-t" style="border-color: var(--line);">
     <div class="max-w-3xl mx-auto pt-16 md:pt-24">
-      <div class="label mb-10 md:mb-12">§ 03 — Application</div>
+      <div class="label mb-10 md:mb-12">Application</div>
 
       <form
         id="apply-form"
@@ -296,10 +295,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- Success state (replaces form on successful submit) -->
       <div id="form-thanks" hidden>
-        <div class="label mb-6" style="color: var(--accent-text);">§ — Application received</div>
         <h2 class="display-md text-3xl md:text-5xl mb-6">Thanks — we’ve got it.</h2>
         <p class="text-[15px] md:text-base leading-relaxed mb-10" style="color: var(--cream-dim);">
-          The Studio Park team reviews every application personally. We’ll be in touch within one business day.
+          The Studio Park team reviews every application personally. We’ll be in touch.
         </p>
         <div class="flex flex-wrap gap-4">
           <a href="/staffing" class="btn display-md inline-flex items-center gap-2 px-6 py-3 text-sm border" style="border-color: var(--cream); color: var(--cream);">
