@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SERVICES } from '../data/site';
 
 interface Props {
   title?: string;
@@ -10,7 +11,7 @@ interface Props {
 
 const {
   title = 'Studio Park — Western Canada\'s experiential production partner',
-  description = 'Experiential production from the West. Content, staffing, and consulting for agencies activating across Western Canada.',
+  description = 'Experiential production from the West. Production, content and staffing for brands and agencies activating across Western Canada.',
   image = '/og-image.jpg',
 } = Astro.props;
 
@@ -23,12 +24,12 @@ const pathname = Astro.url.pathname;
 const isActive = (path: string): boolean =>
   pathname === path || pathname.startsWith(path + '/');
 
-const navItems = [
+const navItems: { href?: string; label: string; children?: { href: string; label: string }[] }[] = [
   { href: '/work', label: 'Work' },
-  { href: '/capabilities', label: 'Capabilities' },
+  { label: 'What We Do', children: SERVICES },
   { href: '/about', label: 'About' },
   { href: '/agency-partners', label: 'Agency Partners' },
-  { href: '/contact', label: "Let's Chat" },
+  { href: '/lets-chat', label: "Let's Chat" },
 ];
 ---
 
@@ -106,24 +107,29 @@ const navItems = [
       aria-modal="true"
       aria-label="Site navigation"
     >
-      <nav class="h-full flex flex-col justify-center px-8 pb-12 pt-24">
-        <ul class="space-y-12">
-          {navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class:list={['mobile-menu-link display-md', { active: isActive(item.href) }]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+      <nav class="h-full flex flex-col px-8 pb-10 pt-24" style="overflow-y: auto; overscroll-behavior: contain;">
+        <ul class="space-y-7" style="margin-top: auto;">
+          {navItems.map((item) =>
+            item.children ? (
+              <li>
+                <div class="label mb-3">{item.label}</div>
+                <ul class="space-y-3">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href} class:list={['mobile-menu-link mobile-menu-sublink display-md', { active: isActive(c.href) }]}>{c.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a href={item.href} class:list={['mobile-menu-link display-md', { active: isActive(item.href!) }]}>{item.label}</a>
+              </li>
+            )
+          )}
         </ul>
 
-        <div class="mt-16 pt-10 border-t" style="border-color: var(--line);">
-          <div class="flex items-center gap-3 text-xs mono mb-5" style="color: var(--cream-dim);">
-            The West
-          </div>
+        <div class="mt-10 pt-8 border-t" style="border-color: var(--line); margin-bottom: auto;">
           <div class="flex flex-col gap-2 text-xs mono" style="color: var(--cream-dim);">
             <a href="mailto:hello@studiopark.ca" class="w-fit" style="color: var(--cream-dim);">hello@studiopark.ca</a>
             <a href="tel:+14039780454" class="w-fit" style="color: var(--cream-dim);">403.978.0454</a>

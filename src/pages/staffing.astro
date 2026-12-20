@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 ---
 
@@ -8,22 +9,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   description="Brand ambassadors, event crews and field leadership for activations in Western Canada. Studio Park coordinates staffing, training and on-site delivery."
 >
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
@@ -40,7 +26,6 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,17,16,0.94) 0%, rgba(19,17,16,0.55) 12%, rgba(19,17,16,0.12) 28%, rgba(19,17,16,0.38) 50%, rgba(19,17,16,0.93) 80%, var(--bg) 100%);"></div>
 
     <div class="px-6 md:px-10 pb-10 md:pb-14" style="position: relative; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 10rem;">
-      <div class="label mb-4 rise" style="color: var(--cream); animation-delay: 0.2s;">Talent &amp; staffing</div>
       <div class="grid grid-cols-12 gap-6 items-end">
         <h1 class="col-span-12 md:col-span-8 display text-[14vw] md:text-[8.6vw] rise" style="animation-delay: 0.3s; line-height: 0.9;">
           The people make the experience<span class="dot-accent">.</span>
@@ -293,15 +278,15 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <section class="px-6 md:px-10 py-16 md:py-20" style="background: var(--bg-lift);">
     <div class="label mb-6">Also from Studio Park</div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <a href="/content" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
+      <a href="/content-production" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
         <div>
           <div class="display-md text-2xl">Content Production →</div>
         </div>
         <span class="idx text-4xl">01</span>
       </a>
-      <a href="/consulting" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
+      <a href="/production-and-delivery" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
         <div>
-          <div class="display-md text-2xl">Consulting &amp; Logistics →</div>
+          <div class="display-md text-2xl">Production &amp; Delivery →</div>
         </div>
         <span class="idx text-4xl">03</span>
       </a>
@@ -330,15 +315,15 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

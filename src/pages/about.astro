@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 ---
 
@@ -8,22 +9,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   description="Studio Park is an experiential agency from the West. Built on agency partnerships, now helping brands create live experiences across Western Canada."
 >
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link active">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
@@ -36,9 +22,17 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
           <span class="block rise" style="animation-delay: 0.3s;">Built in the West.</span>
           <span class="block rise mt-1 md:mt-2" style="animation-delay: 0.5s;">Shaped by the work<span class="dot-accent">.</span></span>
         </h1>
-        <p class="mt-8 md:mt-10 max-w-xl text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-          Studio Park started with a simple problem: agencies kept sending campaigns west and needed someone out here who’d actually pick up the phone. We did. These days we help brands build experiences from the first conversation to the last guest out the door.
-        </p>
+        <div class="mt-8 md:mt-10 max-w-xl space-y-5 text-[15px] md:text-[16px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
+          <p>
+            Studio Park started with a simple problem: agencies kept sending campaigns west and needed someone out here who’d actually pick up the phone. We did. These days we help brands build experiences from the first conversation to the last guest out the door.
+          </p>
+          <p>
+            That experience shaped how we work. Understand the brief. Bring the right people. Sweat the details. Own the result. Not complicated, just rarer than it should be.
+          </p>
+          <p>
+            Today we’re a team of producers, field leads and content creators based out West, working across Western Canada and well beyond it. Yes, some of us own cowboy boots. No, they’re not mandatory.
+          </p>
+        </div>
       </div>
       <div class="col-span-12 md:col-span-5">
         <div class="img-wrap aspect-[4/5] md:aspect-auto md:h-full md:min-h-[72svh] rise" style="animation-delay: 0.4s;">
@@ -48,18 +42,27 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
     </div>
   </section>
 
-  <!-- HOW WE GOT HERE -->
-  <section class="px-6 md:px-10 py-24 md:py-36 border-t" style="border-color: var(--line);">
-    <div class="max-w-2xl">
-      <h2 class="display-md text-3xl md:text-5xl mb-8 fade-in-up">
-        A team built on delivery.
-      </h2>
-      <p class="text-[15px] leading-relaxed mb-5 fade-in-up" style="color: var(--cream-dim);">
-        That experience shaped how we work. Understand the brief. Bring the right people. Sweat the details. Own the result. Not complicated, just rarer than it should be.
-      </p>
-      <p class="text-[15px] leading-relaxed fade-in-up" style="color: var(--cream-dim);">
-        Today we’re a team of producers, field leads and content creators based out West, working across Western Canada and well beyond it. Yes, some of us own cowboy boots. No, they’re not mandatory.
-      </p>
+  <!-- PHOTO MOSAIC -->
+  <section class="px-6 md:px-10 pb-24 md:pb-32">
+    <div class="mosaic">
+      <div class="img-wrap mosaic-a fade-in-up">
+        <img src="/work/events/event-13.webp" alt="A festival stage and site, built and open, with the crowd in front" loading="lazy" decoding="async" style="object-position: center 60%;" />
+      </div>
+      <div class="img-wrap mosaic-b fade-in-up">
+        <img src="/work/events/event-03.webp" alt="Four friends posing on a branded set at an activation" loading="lazy" decoding="async" style="object-position: center 35%;" />
+      </div>
+      <div class="img-wrap mosaic-c fade-in-up">
+        <img src="/work/events/event-06.webp" alt="Guests in cowboy hats at a festival activation" loading="lazy" decoding="async" style="object-position: center 30%;" />
+      </div>
+      <div class="img-wrap mosaic-d fade-in-up">
+        <img src="/work/kuma/kuma-hero.webp" alt="Talent on set at a retro pool party commercial shoot" loading="lazy" decoding="async" style="object-position: center 40%;" />
+      </div>
+      <div class="img-wrap mosaic-e fade-in-up">
+        <img src="/work/pursuit/pursuit-forest-park-jasper.webp" alt="A couple sharing coffee in a glass-walled lounge on a commercial shoot in Jasper" loading="lazy" decoding="async" style="object-position: 56% center;" />
+      </div>
+      <div class="img-wrap mosaic-f fade-in-up">
+        <img src="/work/events/event-10.webp" alt="A festival activation seen from above, the grounds full of people" loading="lazy" decoding="async" style="object-position: center 55%;" />
+      </div>
     </div>
   </section>
 
@@ -118,15 +121,15 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

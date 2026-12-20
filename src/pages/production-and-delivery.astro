@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 ---
 
@@ -8,22 +9,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   description="Production planning, venues, suppliers and on-site coordination for brand experiences. Studio Park brings the practical details together from brief to delivery."
 >
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
@@ -32,7 +18,6 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <section class="relative px-6 md:px-10 pt-28 md:pt-32 pb-12 md:pb-16 overflow-hidden">
     <div class="grid grid-cols-12 gap-x-6 gap-y-10 md:items-stretch">
       <div class="col-span-12 md:col-span-7 flex flex-col justify-end md:min-h-[72svh]">
-        <div class="label mb-5 rise" style="animation-delay: 0.1s;">Production &amp; delivery</div>
         <h1 class="display text-[16vw] md:text-[8.6vw]">
           <span class="block rise" style="animation-delay: 0.3s;">From plan to</span>
           <span class="block rise mt-1 md:mt-2" style="animation-delay: 0.5s;">showtime<span class="dot-accent">.</span></span>
@@ -63,40 +48,6 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <p class="text-[14px] leading-relaxed mt-8 fade-in-up" style="color: var(--cream-dim);">
           Project-basis coverage extends north into Yukon and NWT.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CAPABILITIES -->
-  <section class="px-6 md:px-10 py-24 md:py-36 border-t" style="border-color: var(--line);">
-    <div class="grid grid-cols-12 gap-6 mb-14 md:mb-16">
-      <div class="col-span-12 md:col-span-8 md:col-start-5">
-        <h2 class="display-md text-4xl md:text-6xl fade-in-up">
-          The work that<br/><span style="color: var(--cream-dim);">actually moves the activation.</span>
-        </h2>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-4 border-t border-l" style="border-color: var(--line);">
-      <div class="cap-cell fade-in-up fade-delay-1">
-        <div class="label mb-4">01</div>
-        <h3 class="display-md text-lg mb-2">Production planning</h3>
-        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Budgets, responsibilities, schedules and run-of-show documents that give everyone a clear view of what needs to happen.</p>
-      </div>
-      <div class="cap-cell fade-in-up fade-delay-2">
-        <div class="label mb-4">02</div>
-        <h3 class="display-md text-lg mb-2">Venues &amp; permissions</h3>
-        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Location research, site visits and coordination of venue and permit requirements, informed by the needs of the activation.</p>
-      </div>
-      <div class="cap-cell fade-in-up fade-delay-3">
-        <div class="label mb-4">03</div>
-        <h3 class="display-md text-lg mb-2">Suppliers &amp; logistics</h3>
-        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Sourcing and coordination for specialist suppliers, equipment, freight and site access. We bring the relevant people into the plan early.</p>
-      </div>
-      <div class="cap-cell fade-in-up fade-delay-4">
-        <div class="label mb-4">04</div>
-        <h3 class="display-md text-lg mb-2">Live delivery</h3>
-        <p class="text-[13px] leading-relaxed" style="color: var(--cream-dim);">Load-in, crew coordination, programme oversight and pack-down, with a plan B for whatever the day throws at us. And usually a plan C.</p>
       </div>
     </div>
   </section>
@@ -176,7 +127,7 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   <section class="px-6 md:px-10 py-16 md:py-20 border-t" style="border-color: var(--line); background: var(--bg-lift);">
     <div class="label mb-6">Also from Studio Park</div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <a href="/content" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
+      <a href="/content-production" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
         <div>
           <div class="display-md text-2xl">Content Production →</div>
         </div>
@@ -206,15 +157,15 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

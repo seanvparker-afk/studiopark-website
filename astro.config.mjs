@@ -18,6 +18,12 @@ export default defineConfig({
     '/work/rose-disco': '/work/festival-circuit',
     '/work/scream': '/work/festival-circuit',
     '/work/the-cup': '/work/festival-circuit',
+
+    // Pages renamed so the address matches the page. Old links still work.
+    '/capabilities': '/#what-we-do',
+    '/consulting': '/production-and-delivery',
+    '/content': '/content-production',
+    '/contact': '/lets-chat',
   },
 
   vite: {

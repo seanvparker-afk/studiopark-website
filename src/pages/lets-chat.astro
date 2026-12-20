@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import calgary from '../data/calgary-downtown.json';
 
 // Studio location map — projects real OSM downtown Calgary geometry through
@@ -78,43 +79,17 @@ const NEIGHBORHOODS = [
   description="Planning a brand experience, activation or campaign out West? Email hello@studiopark.ca or call the Studio Park team."
 >
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link active">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
 
   <!-- HERO — email is the call to action -->
   <section class="relative px-6 md:px-10 pt-36 md:pt-48 pb-14 md:pb-20 overflow-hidden">
-    <div class="flex items-start justify-between mb-12 md:mb-16">
-      <div class="rise" style="animation-delay: 0.1s;">
-        <div class="label" style="color: var(--cream);">Real humans on the other end</div>
-      </div>
-      <div class="text-right rise" style="animation-delay: 0.2s;">
-        <div class="label mb-2">The West</div>
-        <div class="label" style="color: var(--cream);">MT · UTC−7</div>
-      </div>
-    </div>
-
     <div class="hero-row">
-      <h1 class="sr-only">Let’s Chat — contact Studio Park</h1>
-    <p class="display-md text-2xl md:text-4xl max-w-2xl rise" style="animation-delay: 0.3s; line-height: 1.15;">
+      <h1 class="display-md text-2xl md:text-4xl max-w-2xl rise" style="animation-delay: 0.3s; line-height: 1.15;">
         Got a brief, an idea, or just a date circled on the calendar? Our inbox is open<span class="dot-accent">.</span>
-      </p>
+      </h1>
 
     </div>
 
@@ -229,7 +204,7 @@ const NEIGHBORHOODS = [
 
           <!-- Park fills (drawn first, behind everything) -->
           {byTier('stampede_park').map((f) => (
-            <path d={f.d} fill="rgba(213, 68, 32, 0.04)" stroke="rgba(213, 68, 32, 0.25)" stroke-width="0.5"/>
+            <path d={f.d} fill="rgba(224, 39, 122, 0.04)" stroke="rgba(224, 39, 122, 0.25)" stroke-width="0.5"/>
           ))}
           {byTier('princes_island').map((f) => (
             <path d={f.d} fill="rgba(242, 237, 227, 0.05)" stroke="rgba(242, 237, 227, 0.20)" stroke-width="0.5"/>
@@ -251,7 +226,7 @@ const NEIGHBORHOODS = [
           </g>
 
           <!-- 10 Avenue SW — the studio’s street, accent treatment -->
-          <g fill="none" stroke="#D54420" stroke-width="1.5" opacity="0.6" stroke-linecap="round">
+          <g fill="none" stroke="#E0277A" stroke-width="1.5" opacity="0.6" stroke-linecap="round">
             {byTier('street_studio').map((f) => <path d={f.d}/>)}
           </g>
 
@@ -280,7 +255,7 @@ const NEIGHBORHOODS = [
             <text
               font-family="Geist Mono, monospace"
               font-size={s.isStudio ? 9 : 8}
-              fill={s.isStudio ? '#D54420' : '#A69E91'}
+              fill={s.isStudio ? '#E0277A' : '#A69E91'}
               opacity={s.isStudio ? 0.85 : 0.55}
               letter-spacing="2"
             >
@@ -316,15 +291,15 @@ const NEIGHBORHOODS = [
 
           <!-- Studio Park location pin (preserved treatment) -->
           <g transform={`translate(${studioX}, ${studioY})`}>
-            <circle r="40" fill="#D54420" opacity="0.15"/>
-            <circle r="24" fill="#D54420" opacity="0.25"/>
-            <circle r="10" fill="#D54420"/>
+            <circle r="40" fill="#E0277A" opacity="0.15"/>
+            <circle r="24" fill="#E0277A" opacity="0.25"/>
+            <circle r="10" fill="#E0277A"/>
             <circle r="4" fill="#F2EDE3"/>
           </g>
           <g transform={`translate(${studioX}, ${studioY})`}>
-            <line x1="0" y1="-14" x2="0" y2="-40" stroke="#D54420" stroke-width="1"/>
+            <line x1="0" y1="-14" x2="0" y2="-40" stroke="#E0277A" stroke-width="1"/>
             <text x="8" y="-44" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#F2EDE3">Studio Park</text>
-            <text x="8" y="-28" font-family="Geist Mono, monospace" font-size="10" fill="#D54420" letter-spacing="1.5">HQ · 51.0447°N</text>
+            <text x="8" y="-28" font-family="Geist Mono, monospace" font-size="10" fill="#E0277A" letter-spacing="1.5">HQ · 51.0447°N</text>
           </g>
 
           <!-- Corner label -->
@@ -349,15 +324,15 @@ const NEIGHBORHOODS = [
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

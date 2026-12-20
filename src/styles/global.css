@@ -16,17 +16,20 @@
   --cream: #F2EDE3;
   --cream-dim: #A69E91;
   --muted: #8A8377;
-  /* Accents sampled to match logo */
-  --accent: #D54420;
-  --accent-hot: #E85528;
+  /* Accent: Studio Park pink, from the logo's magenta */
+  --accent: #E0277A;
+  --accent-hot: #F0679E;
   --magenta: #B01858;
-  /* Text-safe versions: same hues, bright enough to read on the dark
-     background (WCAG AA 4.5:1). Use these for words and numbers;
-     keep --accent / --magenta for fills, lines and big decorative dots. */
-  --accent-text: #E85528;
+  /* Text-safe pink: bright enough to read on the dark background
+     (WCAG AA 4.5:1). Use for words and numbers. */
+  --accent-text: #EC5590;
   --magenta-text: #EC5590;
-  /* Button hover fill: slightly deeper orange so cream text stays readable */
-  --accent-deep: #C23C1A;
+  /* Deep pink for fills that carry cream text */
+  --accent-deep: #BD005C;
+  /* The pink is a gradient wherever it fills a shape or a headline dot */
+  --accent-gradient: linear-gradient(135deg, #F47FAE 0%, #E83E8C 50%, #D1136A 100%);
+  --accent-gradient-text: linear-gradient(135deg, #F47FAE 0%, #E83E8C 100%);
+  --accent-gradient-deep: linear-gradient(135deg, #C21E63 0%, #A8104F 100%);
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --line: rgba(242, 237, 227, 0.10);
@@ -40,8 +43,8 @@
   --color-cream: #F2EDE3;
   --color-cream-dim: #A69E91;
   --color-muted: #8A8377;
-  --color-accent: #D54420;
-  --color-accent-hot: #E85528;
+  --color-accent: #E0277A;
+  --color-accent-hot: #F0679E;
   --color-magenta: #B01858;
 
   --font-sans: 'Geist', system-ui, sans-serif;
@@ -134,6 +137,10 @@ body::after {
   font-weight: 400;
   font-variation-settings: "opsz" 48;
   color: var(--accent-text);
+  background: var(--accent-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-variant-numeric: tabular-nums;
 }
 
@@ -151,6 +158,10 @@ body::after {
 
 .dot-accent {
   color: var(--accent);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* decorative, large */
@@ -322,7 +333,7 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--accent-deep);
+  background: var(--accent-gradient-deep);
   transform: translateY(101%);
   transition: transform 0.28s var(--ease-out);
   z-index: -1;
@@ -356,7 +367,7 @@ body::after {
 
 .glow {
   background:
-    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(213, 68, 32, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(224, 39, 122, 0.10), transparent 60%),
     radial-gradient(ellipse 40% 40% at 80% 70%, rgba(176, 24, 88, 0.08), transparent 60%);
 }
 
@@ -572,7 +583,7 @@ body::after {
 
 .tier.featured {
   border-color: var(--accent);
-  background: linear-gradient(180deg, rgba(213, 68, 32, 0.08) 0%, var(--bg-lift) 40%);
+  background: linear-gradient(180deg, rgba(224, 39, 122, 0.08) 0%, var(--bg-lift) 40%);
 }
 
 .tier ul li {
@@ -683,7 +694,7 @@ body::after {
 }
 
 .chk-pill.active {
-  background: var(--accent-deep);
+  background: var(--accent-gradient-deep);
   border-color: var(--accent-deep);
   color: var(--cream);
 }
@@ -754,7 +765,7 @@ body.menu-open {
 }
 
 .mobile-menu-link.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .mobile-menu-link:hover,
@@ -955,4 +966,113 @@ body {
   .md\:text-\[clamp\(80px\,14vw\,240px\)\] { font-size: 224px; }
   .email-cta { font-size: 141px !important; }
   .yes-answer { font-size: 106px !important; }
+}
+
+/* ============================================================
+   Phase one update, 2026-12-20
+   ============================================================ */
+
+/* "What We Do" menu in the top navigation */
+.nav-dd {
+  position: relative;
+}
+.nav-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.nav-dd-btn svg {
+  transition: transform 0.2s var(--ease-out);
+}
+.nav-dd:hover .nav-dd-btn svg,
+.nav-dd.open .nav-dd-btn svg {
+  transform: rotate(180deg);
+}
+/* Invisible bridge so the menu stays open while the pointer travels down */
+.nav-dd::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: 100%;
+  height: 18px;
+}
+.nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -18px;
+  min-width: 264px;
+  padding: 8px;
+  background: var(--bg-lift);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s var(--ease-out), visibility 0s linear 0.18s;
+}
+.nav-dd:hover .nav-dd-menu,
+.nav-dd:focus-within .nav-dd-menu,
+.nav-dd.open .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.nav-dd-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 3px;
+  color: var(--cream);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-dd-link:hover,
+.nav-dd-link:focus-visible {
+  background: var(--bg-soft);
+  color: var(--accent-text);
+}
+.nav-dd-link.active {
+  color: var(--accent-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-dd-menu,
+  .nav-dd-btn svg {
+    transition: none;
+  }
+}
+
+/* Phone menu: the three services sit under "What We Do", a size smaller */
+.mobile-menu-sublink {
+  font-size: clamp(22px, 6.4vw, 28px);
+}
+
+/* About page photo mosaic */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 44vw;
+  gap: 12px;
+}
+.mosaic-a,
+.mosaic-f {
+  grid-column: span 2;
+}
+@media (min-width: 768px) {
+  .mosaic {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(180px, 19vw, 290px);
+    gap: 20px;
+  }
+  .mosaic-a { grid-column: 1 / 6; grid-row: span 2; }
+  .mosaic-b { grid-column: 6 / 10; }
+  .mosaic-c { grid-column: 10 / 13; grid-row: span 2; }
+  .mosaic-d { grid-column: 6 / 10; }
+  .mosaic-e { grid-column: 1 / 5; }
+  .mosaic-f { grid-column: 5 / 13; }
 }

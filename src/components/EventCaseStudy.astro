@@ -77,11 +77,11 @@ const aspectClass = (a: string): string => {
 
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none ev-play-wrap">
           <div class="relative flex items-center justify-center">
-            <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.3); width: 130px; height: 130px;"></span>
+            <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(224, 39, 122, 0.3); width: 130px; height: 130px;"></span>
             <button
               type="button"
               class="video-hero-play relative w-20 h-20 md:w-32 md:h-32 rounded-full flex items-center justify-center pointer-events-auto"
-              style="background: var(--accent); box-shadow: 0 20px 60px rgba(213,68,32,0.35);"
+              style="background: var(--accent-gradient); box-shadow: 0 20px 60px rgba(224, 39, 122,0.35);"
               aria-label={`Play ${data.title} title video`}
             >
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;"><path d="M8 5v14l11-7z"/></svg>
@@ -90,9 +90,6 @@ const aspectClass = (a: string): string => {
         </div>
 
         <div class="absolute bottom-8 md:bottom-14 left-6 md:left-10 right-6 md:right-10 pointer-events-none">
-          <div class="label mb-3 md:mb-4 rise" style="color: var(--cream); animation-delay: 0.35s;">
-            {data.partner ? `With ${data.partner} — ` : ''}{data.locations.join(' · ')} — {data.year}
-          </div>
           <h1 class="display text-[13vw] md:text-[8.6vw] rise" style="animation-delay: 0.45s;">
             {data.title}<span class="dot-accent">.</span>
           </h1>
@@ -125,9 +122,6 @@ const aspectClass = (a: string): string => {
       </div>
 
       <div>
-        <div class="label mb-4 rise" style="color: var(--cream); animation-delay: 0.35s;">
-          Field report — {data.locations.join(' · ')} — {data.year}
-        </div>
         <h1 class="display text-[15vw] md:text-[10vw] rise" style="animation-delay: 0.45s;">
           {data.title}<span class="dot-accent">.</span>
         </h1>

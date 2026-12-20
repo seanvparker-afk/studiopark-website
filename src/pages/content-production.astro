@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 ---
 
@@ -8,29 +9,13 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
   description="Commercial production and event content from Studio Park. Campaign films and photography for media buys, plus photo, film and social content captured live at brand experiences."
 >
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between" style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
 
   <!-- HERO -->
   <section class="relative px-6 md:px-10 pt-32 md:pt-36 pb-10 overflow-hidden">
-    <div class="label mb-5 rise" style="animation-delay: 0.1s;">Content production</div>
     <div class="grid grid-cols-12 gap-x-6 gap-y-6 items-end">
       <h1 class="col-span-12 md:col-span-7 display text-[15vw] md:text-[8.6vw]">
         <span class="block rise" style="animation-delay: 0.3s;">Content that</span>
@@ -313,9 +298,9 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         </div>
         <span class="idx text-4xl">02</span>
       </a>
-      <a href="/consulting" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
+      <a href="/production-and-delivery" class="group flex items-center justify-between p-6 border rounded-sm transition-colors duration-500 hover:border-cream" style="border-color: var(--line); color: var(--cream);">
         <div>
-          <div class="display-md text-2xl">Consulting &amp; Logistics →</div>
+          <div class="display-md text-2xl">Production &amp; Delivery →</div>
         </div>
         <span class="idx text-4xl">03</span>
       </a>
@@ -337,15 +322,15 @@ import LetsChatFooter from '../components/LetsChatFooter.astro';
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

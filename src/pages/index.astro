@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 import LetsChatFooter from '../components/LetsChatFooter.astro';
 import { getCollection } from 'astro:content';
 
@@ -22,23 +23,7 @@ const featuredWork = [
   description="Studio Park is a full-service agency from the West: experiential marketing, commercial content production and high-end event content capture across Western Canada."
 >
 
-  <!-- ===================== NAV ===================== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between"
-       style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
@@ -57,7 +42,6 @@ const featuredWork = [
     <div class="hidden md:block" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,17,16,0.75) 0%, rgba(19,17,16,0.04) 28%, rgba(19,17,16,0.22) 52%, rgba(19,17,16,0.88) 88%, var(--bg) 100%), linear-gradient(270deg, rgba(19,17,16,0.5) 0%, rgba(19,17,16,0) 45%);"></div>
 
     <div class="px-6 md:px-10 pb-10 md:pb-14" style="position: relative; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 10rem;">
-      <div class="label mb-4 rise" style="color: var(--cream); animation-delay: 0.2s;">Full-service experiential agency — The West</div>
       <div class="grid grid-cols-12 gap-6 items-end">
         <h1 class="col-span-12 md:col-span-8 display text-[15vw] md:text-[9.6vw] rise" style="animation-delay: 0.3s; line-height: 0.9;">
           Make your<br/>brand felt<span class="dot-accent">.</span>
@@ -71,30 +55,26 @@ const featuredWork = [
           </p>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-7 rise" style="animation-delay: 0.7s;">
             <a href="/work" class="btn display-md inline-flex items-center gap-3 px-7 py-3.5 text-base border" style="border-color: var(--cream); color: var(--cream);">See the work <span>→</span></a>
-            <a href="/contact" class="btn display-md inline-flex items-center gap-3 px-5 py-3.5 text-base" style="color: var(--cream);">Let’s chat <span>→</span></a>
+            <a href="/lets-chat" class="btn display-md inline-flex items-center gap-3 px-5 py-3.5 text-base" style="color: var(--cream);">Let’s chat <span>→</span></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== SERVICES ===================== -->
-  <section class="px-6 md:px-10 py-24 md:py-36">
+  <!-- ===================== WHAT WE DO ===================== -->
+  <section id="what-we-do" class="px-6 md:px-10 py-24 md:py-36" style="scroll-margin-top: 5rem;">
     <div class="mb-14 md:mb-20">
-      <div class="label mb-8 md:mb-12 fade-in-up">Capabilities</div>
-      <!-- Big statement, with the cheeky line tucked into the space beside the first two lines -->
-      <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">The thinking. The people. The follow-through.</h2>
+      <!-- Big statement, with the supporting line sitting right beside the first two lines -->
+      <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">What we do: the thinking, the people, the follow-through.</h2>
       <div aria-hidden="true" class="fade-in-up">
-        <div class="md:flex items-end justify-between" style="gap: 4%;">
-          <div class="display text-[clamp(30px,9vw,64px)] md:text-[clamp(64px,9vw,230px)] leading-[0.9] tracking-[-0.03em]" style="color: var(--cream); font-weight: 800;">
+        <div class="md:flex items-end" style="gap: 5%;">
+          <div class="display text-[clamp(30px,9vw,64px)] md:text-[clamp(64px,9vw,230px)] leading-[0.9] tracking-[-0.03em]" style="flex: 0 0 auto; color: var(--cream); font-weight: 800;">
             The thinking.<br/>The people.
           </div>
-          <div class="hidden md:block" style="flex: 0 0 27%; padding-bottom: 1.4vw;">
-            <div class="label mb-3" style="color: var(--accent-text);">Translation</div>
-            <p class="text-[19px] leading-relaxed" style="color: var(--cream);">
-              Bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We’ll bring the brains, the crew and the stubborn streak that gets it over the line.
-            </p>
-          </div>
+          <p class="hidden md:block" style="flex: 1 1 0; max-width: 600px; padding-bottom: 1.1vw; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.45; color: var(--cream);">
+            <span style="color: var(--accent-text);">Translation:</span> bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We’ll bring the plan, the crew and the stubborn streak that gets it over the line.
+          </p>
         </div>
         <div class="display text-[clamp(30px,9vw,64px)] md:text-[clamp(64px,9vw,230px)] leading-[0.9] tracking-[-0.03em]" style="color: var(--cream); font-weight: 800;">
           <span style="white-space: nowrap;">The follow-through.</span>
@@ -102,9 +82,8 @@ const featuredWork = [
       </div>
       <!-- Phone: same line, under the statement -->
       <div class="md:hidden mt-8 fade-in-up">
-        <div class="label mb-3" style="color: var(--accent-text);">Translation</div>
         <p class="text-[17px] leading-relaxed" style="color: var(--cream);">
-          Bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We’ll bring the brains, the crew and the stubborn streak that gets it over the line.
+          <span style="color: var(--accent-text);">Translation:</span> bring us the brief, the big idea or the thing you scribbled on a napkin at the airport. We’ll bring the plan, the crew and the stubborn streak that gets it over the line.
         </p>
       </div>
     </div>
@@ -112,10 +91,10 @@ const featuredWork = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-5">
 
       <article class="group fade-in-up fade-delay-1">
-        <a href="/consulting" class="block img-wrap aspect-[4/5] mb-6" tabindex="-1" aria-hidden="true">
+        <a href="/production-and-delivery" class="block img-wrap aspect-[4/5] mb-6" tabindex="-1" aria-hidden="true">
           <img
-            src="/work/home-card-production.webp"
-            alt="Production and delivery — planning at the desk, then running the activation on site"
+            src="/work/production-delivery-on-site.webp"
+            alt="A producer on site at a festival activation, radio on her belt, checking her phone"
             loading="lazy"
             decoding="async"
           />
@@ -123,18 +102,17 @@ const featuredWork = [
         <div class="flex items-baseline justify-between mb-4">
           <span class="idx text-4xl">01</span>
         </div>
-        <h3 class="display-md text-2xl md:text-3xl mb-3"><a href="/consulting" class="card-title">Production &amp; delivery</a></h3>
-        <p class="label mb-3" style="color: var(--cream);">In short: we build it</p>
+        <h3 class="display-md text-2xl md:text-3xl mb-3 md:min-h-[2.2em]"><a href="/production-and-delivery" class="card-title">Production &amp; Delivery</a></h3>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          The part nobody posts about. Venues, permits, suppliers, schedules, trucks, install and teardown. We sweat the logistics so your activation shows up on the day, on time and in one piece.
+          Venues, permits, suppliers, schedules, install and teardown. We plan the details and run the build, so your activation opens on time and works the way it should.
         </p>
-        <a href="/consulting" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
-          See the playbook <span>→</span>
+        <a href="/production-and-delivery" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
+          More on production <span>→</span>
         </a>
       </article>
 
-      <article class="group md:mt-16 fade-in-up fade-delay-2">
-        <a href="/content" class="block img-wrap aspect-[4/5] mb-6" tabindex="-1" aria-hidden="true">
+      <article class="group fade-in-up fade-delay-2">
+        <a href="/content-production" class="block img-wrap aspect-[4/5] mb-6" tabindex="-1" aria-hidden="true">
           <img
             src="/work/home-card-festival.webp"
             alt="Content production — crew filming in a festival crowd"
@@ -143,19 +121,18 @@ const featuredWork = [
           />
         </a>
         <div class="flex items-baseline justify-between mb-4">
-          <span class="idx text-4xl" style="color: var(--magenta-text);">02</span>
+          <span class="idx text-4xl">02</span>
         </div>
-        <h3 class="display-md text-2xl md:text-3xl mb-3"><a href="/content" class="card-title">Content production</a></h3>
-        <p class="label mb-3" style="color: var(--cream);">In short: we film it</p>
+        <h3 class="display-md text-2xl md:text-3xl mb-3 md:min-h-[2.2em]"><a href="/content-production" class="card-title">Content Production</a></h3>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          Two kinds of shoot, one team. Polished commercial spots for campaigns and media buys, plus photo, film and social captured live at your event. Proof it happened, and that it looked this good.
+          Broadcast-ready campaign shoots and high-end content captured live at your event. The same crew and the same standard, whether we build the scene or it happens in front of us.
         </p>
-        <a href="/content" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
-          Explore content <span>→</span>
+        <a href="/content-production" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
+          More on content <span>→</span>
         </a>
       </article>
 
-      <article class="group md:mt-8 fade-in-up fade-delay-3">
+      <article class="group fade-in-up fade-delay-3">
         <a href="/staffing" class="block img-wrap aspect-[4/5] mb-6" tabindex="-1" aria-hidden="true">
           <img
             src="/work/events/event-26.webp"
@@ -167,15 +144,69 @@ const featuredWork = [
         <div class="flex items-baseline justify-between mb-4">
           <span class="idx text-4xl">03</span>
         </div>
-        <h3 class="display-md text-2xl md:text-3xl mb-3"><a href="/staffing" class="card-title">Brand Ambassadors &amp; Field Management</a></h3>
-        <p class="label mb-3" style="color: var(--cream);">In short: we staff it</p>
+        <h3 class="display-md text-2xl md:text-3xl mb-3 md:min-h-[2.2em]"><a href="/staffing" class="card-title">Brand Ambassadors &amp; Field Management</a></h3>
         <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
-          The faces, not the forklifts. Ambassadors, event crews and field managers who know your product, work the crowd and keep every shift running. Charming on purpose.
+          Ambassadors, event crews and field managers who know your product and are good with people. We recruit, brief and manage them, so every shift is covered and on brand.
         </p>
         <a href="/staffing" class="inline-flex items-center gap-2 mt-6 text-sm nav-link">
-          Meet the roster <span>→</span>
+          More on staffing <span>→</span>
         </a>
       </article>
+    </div>
+  </section>
+
+  <!-- ===================== HOW WE WORK ===================== -->
+  <section class="px-6 md:px-10 py-24 md:py-36 border-t" style="border-color: var(--line);">
+    <div class="grid grid-cols-12 gap-6 mb-14 md:mb-20">
+      <div class="col-span-12 md:col-span-8 md:col-start-5">
+        <h2 class="display-md text-4xl md:text-6xl fade-in-up">
+          From brief to load-out,<br/>
+          <span style="color: var(--cream-dim);">without surprises.</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t" style="border-color: var(--line);">
+      <div class="p-6 md:p-8 md:border-r" style="border-color: var(--line);">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="idx text-5xl">01</span>
+          <span class="h-px flex-1 grow-line" style="background: var(--accent-gradient);"></span>
+        </div>
+        <h3 class="display-md text-xl md:text-2xl mb-4">Inquiry &amp; Alignment</h3>
+        <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
+          Objectives, markets, timelines and on-site requirements. We ask the hard questions early, so nothing slips between the strategy deck and the street.
+        </p>
+      </div>
+      <div class="p-6 md:p-8 md:border-r" style="border-color: var(--line);">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="idx text-5xl">02</span>
+          <span class="h-px flex-1 grow-line" style="background: var(--accent-gradient); animation-delay: 0.5s;"></span>
+        </div>
+        <h3 class="display-md text-xl md:text-2xl mb-4">Production Planning</h3>
+        <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
+          Budgets, responsibilities, schedules and run-of-show documents that give everyone a clear view of what needs to happen.
+        </p>
+      </div>
+      <div class="p-6 md:p-8 md:border-r" style="border-color: var(--line);">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="idx text-5xl">03</span>
+          <span class="h-px flex-1 grow-line" style="background: var(--accent-gradient); animation-delay: 0.7s;"></span>
+        </div>
+        <h3 class="display-md text-xl md:text-2xl mb-4">Venues, Suppliers &amp; Logistics</h3>
+        <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
+          Site visits, permits, specialist suppliers, equipment and freight. We bring the relevant people into the plan early.
+        </p>
+      </div>
+      <div class="p-6 md:p-8 " style="border-color: var(--line);">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="idx text-5xl">04</span>
+          <span class="h-px flex-1 grow-line" style="background: var(--accent-gradient); animation-delay: 0.9s;"></span>
+        </div>
+        <h3 class="display-md text-xl md:text-2xl mb-4">Live Delivery</h3>
+        <p class="text-[15px] leading-relaxed" style="color: var(--cream-dim);">
+          Load-in to load-out. Crew coordination, guest flow, brand standards and content capture, with a plan B for whatever the day throws at us. And usually a plan C.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -221,7 +252,7 @@ const featuredWork = [
         "It was amazing working with the Studio Park team. I’d recommend them to elevate any activation."
       </p>
       <div class="mt-12 flex items-baseline gap-6">
-        <span class="h-px flex-shrink-0 w-12" style="background: var(--accent);"></span>
+        <span class="h-px flex-shrink-0 w-12" style="background: var(--accent-gradient);"></span>
         <div>
           <div class="display-md text-lg">Kayla-Rae Maurer</div>
           <div class="label mt-1">Agency Partner</div>
@@ -288,15 +319,15 @@ const featuredWork = [
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>

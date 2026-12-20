@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteNav from '../../components/SiteNav.astro';
 import LetsChatFooter from '../../components/LetsChatFooter.astro';
 import Collage from '../../components/Collage.astro';
 import FilmPlayer from '../../components/FilmPlayer.astro';
@@ -112,23 +113,7 @@ const aspectClass = (a: string): string => {
   title={`${data.title} | Studio Park`}
   description={data.brief}
 >
-  <!-- ===================== NAV ===================== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-3 flex items-center justify-between"
-       style="background: linear-gradient(to bottom, rgba(19,17,16,0.92), rgba(19,17,16,0)); backdrop-filter: blur(10px);">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/studiopark-logo.png" alt="Studio Park" class="logo-mark h-22 md:h-28 w-auto" width="835" height="835" decoding="async" />
-    </a>
-    <ul class="hidden md:flex items-center gap-8 text-[15px]" style="color: var(--cream);">
-      <li><a href="/work" class="nav-link active">Work</a></li>
-      <li><a href="/capabilities" class="nav-link">Capabilities</a></li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/agency-partners" class="nav-link">Agency Partners</a></li>
-      <li><a href="/contact" class="nav-link">Let’s Chat</a></li>
-    </ul>
-    <div class="hidden md:flex items-center gap-3 text-xs mono" style="color: var(--cream-dim);">
-      The West
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Skip link lands here (see BaseLayout) -->
   <span id="main" tabindex="-1"></span>
@@ -174,12 +159,12 @@ const aspectClass = (a: string): string => {
           <!-- Center play button -->
           <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div class="relative flex items-center justify-center">
-              <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.3); width: 130px; height: 130px;"></span>
-              <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(213, 68, 32, 0.2); width: 130px; height: 130px; animation-delay: 1.2s;"></span>
+              <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(224, 39, 122, 0.3); width: 130px; height: 130px;"></span>
+              <span class="absolute inset-0 rounded-full pulse-ring" style="background: rgba(224, 39, 122, 0.2); width: 130px; height: 130px; animation-delay: 1.2s;"></span>
               <button
                 type="button"
                 class="video-hero-play relative w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center pointer-events-auto"
-                style="background: var(--accent); box-shadow: 0 20px 60px rgba(213,68,32,0.35);"
+                style="background: var(--accent-gradient); box-shadow: 0 20px 60px rgba(224, 39, 122,0.35);"
                 aria-label={`Play ${data.title} recap video`}
               >
                 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#F2EDE3" style="margin-left: 4px;">
@@ -489,15 +474,15 @@ const aspectClass = (a: string): string => {
         <div class="label mb-5">Services</div>
         <ul class="space-y-3 text-sm">
           <li><a href="/work" class="nav-link">Work</a></li>
-          <li><a href="/content" class="nav-link">Content</a></li>
-          <li><a href="/staffing" class="nav-link">Staffing</a></li>
-          <li><a href="/consulting" class="nav-link">Consulting</a></li>
+          <li><a href="/content-production" class="nav-link">Content Production</a></li>
+          <li><a href="/staffing" class="nav-link">Talent &amp; Staffing</a></li>
+          <li><a href="/production-and-delivery" class="nav-link">Production &amp; Delivery</a></li>
         </ul>
       </div>
       <div class="col-span-6 md:col-span-2">
         <div class="label mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a href="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/lets-chat" class="nav-link">Let’s Chat</a></li>
           <li><a href="mailto:hello@studiopark.ca" class="nav-link">Email</a></li>
         </ul>
       </div>
